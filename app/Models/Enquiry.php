@@ -15,5 +15,7 @@ class Enquiry extends Model
         'feedback_remark',
         'enquiry_type',
         'source_page',
+        'product_category',
+        'product_name',
     ];
 }

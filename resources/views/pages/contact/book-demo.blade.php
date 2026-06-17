@@ -4,21 +4,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  @include('partials.seo-meta', [
-      'title' => 'Book a Demo | The Locads',
-      'description' => 'Book a digital signage demo with The Locads and connect with our team for sales, rental, or support enquiries.',
-      'keywords' => 'book signage demo, The Locads contact, rental enquiry, sales enquiry'
+  @include('components.seo.seo-meta', [
+
+    'title' => 'Book a Digital Signage Demo | The Locads',
+
+    'description' => 'Book a demo with The Locads to explore smart digital signage displays, rental solutions, commercial screens, and professional signage services for your business.',
+
+    'keywords' => 'book digital signage demo, The Locads demo, smart display consultation, digital signage solutions, commercial display demo, signage rental enquiry, LED display consultation, signage support India',
+
+    'author' => 'The Locads',
+
+    'robots' => 'index, follow',
+
+    'canonical' => url()->current(),
+
+    'og_title' => 'Book a Digital Signage Demo | The Locads',
+
+    'og_description' => 'Schedule a demo with The Locads and discover smart digital signage solutions for your business.',
+
+    'og_image' => asset('icons/og-image.jpg'),
+
+    'og_url' => url()->current(),
+
+    'og_type' => 'website',
+
+    'twitter_card' => 'summary_large_image',
+
+    'twitter_title' => 'Book a Demo | The Locads',
+
+    'twitter_description' => 'Connect with The Locads team for digital signage demos, rental solutions, and business enquiries.',
+
+    'twitter_image' => asset('icons/og-image.jpg')
+
   ])
   <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
-<body class="bg-white">
+<body class="bg-white overflow-x-hidden">
 
   <!-- 🔷 TOP LEVEL DIV -->
   <div class="w-full max-w-[1387px] mx-auto border-b border-black/10">
 
     <!-- 🔷 HEADER -->
-        @include('partials.signage-header', ['currentPage' => 19])
+        @include('components.header.signage-header', ['currentPage' => 19])
 
 
     <!-- 🔷 SECOND DIV (MAIN SECTION) -->
@@ -38,7 +66,7 @@
 
               Let’s
               <span
-                class="bg-gradient-to-r from-[#8B2C8F] to-[#2563EB] bg-clip-text text-transparent tracking-[-1.8px]">
+                class="bg-clip-text text-transparent tracking-[-1.8px]" style="background-image: linear-gradient(90deg, #A21D76 0%, #155DFC 100%); background-size: 116% 100%; background-position: left center;">
                 Connect
               </span>
 
@@ -96,8 +124,7 @@
                     </p>
 
                     <p class="text-[14px] sm:text-[16px] leading-[24px] text-[#4A5565] w-full max-w-[266px]">
-                      712 A Tower C<br>
-                      Cybar Park Noida 62 (UP)
+                      Noida, Uttar Pradesh, India
                     </p>
 
                   </div>
@@ -149,30 +176,13 @@
               </div>
             </div>
 
-            <!-- 🔷 SUPPORT CARD -->
-            <div
-              class="w-full min-h-[178px] border border-[#E5E7EB] rounded-[24px] px-5 sm:px-7 lg:px-[33px] pt-6 lg:pt-[33px] pb-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-[16px] bg-white">
-
-              <p class="text-[20px] font-bold leading-[28px] text-[#101828]">
-                24/7 NOC Emergency Support
-              </p>
-
-              <p class="text-[14px] leading-[20px] text-[#4A5565] w-full max-w-[322px]">
-                For existing clients experiencing critical outages.
-              </p>
-
-              <p class="text-[24px] font-black leading-[32px] tracking-[1.2px] text-[#FF6467]">
-                +91 9911916600
-              </p>
-
-            </div>
+            <x-contact.location-map />
 
           </div>
           <!-- 🔷 RIGHT FORM CARD -->
           <div class="w-full lg:w-[496px] min-h-[672.5px] 
-  bg-gradient-to-b from-[#F9FAFB] to-[#EEF2FF] 
-  border border-[#E5E7EB] rounded-[24px] 
-  shadow-[0px_25px_50px_-12px_rgba(0,0,0,0.25)] relative">
+  bg-[#F9FAFB] 
+  border border-[#E5E7EB] rounded-[24px] relative">
 
             <!-- 🔷 INNER WRAPPER -->
             <div class="relative lg:absolute top-auto lg:top-[41px] left-auto lg:left-[41px] w-full lg:w-[414px] min-h-[526.5px] p-5 sm:p-6 lg:p-0 flex flex-col gap-[24px]">
@@ -226,6 +236,21 @@
                   <input name="company_name" value="{{ old('company_name') }}" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px]" />
                 </div>
 
+                <!-- ENQUIRY -->
+                <div class="w-full min-h-[74px] flex flex-col gap-[4px]">
+                  <label class="text-[14px] font-medium leading-[20px] text-[#4A5565]">
+                    Enquiry
+                  </label>
+                  <select name="enquiry_type" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px] bg-white text-[#101828]" required>
+                    <option value="product" @selected(old('enquiry_type') === 'product')>Product</option>
+                    <option value="franchise" @selected(old('enquiry_type') === 'franchise')>Franchise</option>
+                    <option value="demo" @selected(old('enquiry_type', 'demo') === 'demo')>Demo</option>
+                    <option value="sell" @selected(old('enquiry_type') === 'sell')>Sell</option>
+                    <option value="rent" @selected(old('enquiry_type') === 'rent')>Rental</option>
+                    <option value="ticket" @selected(old('enquiry_type') === 'ticket')>Ticket</option>
+                  </select>
+                </div>
+
                 <!-- 🔷 HOW CAN WE HELP -->
                 <div class="w-full min-h-[152.5px] flex flex-col gap-[4px]">
                   <label class="text-[14px] font-medium leading-[20px] text-[#4A5565]">
@@ -259,7 +284,7 @@
 
 
     <!-- 🔷 THIRD DIV (FOOTER) -->
-    @include('partials.site-footer')
+    @include('components.footer.main-footer')
 
   <div id="signage19-popup" class="hidden fixed inset-0 z-50 items-center justify-center bg-black/50 px-4" hidden>
     <div class="w-full max-w-[420px] rounded-[24px] bg-white px-6 py-7 text-center shadow-[0_25px_50px_-12px_rgba(0,0,0,0.35)]">
@@ -317,6 +342,7 @@
       @endif
     })();
   </script>
+  </div>
 
 </body>
 

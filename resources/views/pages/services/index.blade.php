@@ -4,11 +4,39 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    @include('partials.seo-meta', [
-        'title' => 'Services | The Locads',
-        'description' => 'Explore The Locads services including NOC monitoring, content strategy, HaaS, integrations, and installation support.',
-        'keywords' => 'digital signage services, NOC monitoring, signage installation, HaaS, The Locads services'
-    ])
+   @include('components.seo.seo-meta', [
+
+    'title' => 'Digital Signage Services | NOC Monitoring, HaaS & Installation | TheLocads',
+
+    'description' => 'Explore TheLocads digital signage services including 24/7 NOC monitoring, content strategy, Hardware as a Service, custom integrations, and professional installation support.',
+
+    'keywords' => 'digital signage services, NOC monitoring, signage installation, Hardware as a Service, HaaS, content management strategy, custom signage integration, digital signage support, TheLocads services',
+
+    'robots' => 'index, follow',
+
+    'author' => 'TheLocads',
+
+    'canonical' => url()->current(),
+
+    'og_title' => 'Digital Signage Services | TheLocads',
+
+    'og_description' => 'End-to-end digital signage services including NOC monitoring, content management, HaaS, integrations, and installation support.',
+
+    'og_image' => asset('icons/servicesimg.svg'),
+
+    'og_url' => url()->current(),
+
+    'og_type' => 'website',
+
+    'twitter_card' => 'summary_large_image',
+
+    'twitter_title' => 'Digital Signage Services | TheLocads',
+
+    'twitter_description' => 'Professional digital signage services for monitoring, content, hardware, integrations, and installation.',
+
+    'twitter_image' => asset('icons/servicesimg.svg')
+
+])
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         .page-sections > section {
@@ -86,14 +114,14 @@
 
         <!-- ================= HEADER ================= -->
         <!-- 🔷 HEADER -->
-        @include('partials.signage-header', ['currentPage' => 3])
+        @include('components.header.signage-header', ['currentPage' => 3])
 
 
         <!-- ================= HERO ================= -->
         <section class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] min-h-[639.09px] bg-[#A3A3A3]">
 
             <!-- BACKGROUND IMAGE -->
-            <img src="{{ asset('icons/servicesimg.svg') }}" class="absolute top-0 left-0 w-full h-full object-cover" onerror="this.remove()" />
+            <img src="{{ asset('icons/serupt.png') }}" class="absolute top-0 left-0 w-full h-full object-cover" onerror="this.remove()" />
 
             <!-- OVERLAY -->
             <div class="absolute inset-0 bg-black/40"></div>
@@ -113,17 +141,17 @@
                 <div class="w-full max-w-[768px] min-h-[144px] mt-[24px]">
                     <h1 class="text-white text-[38px] leading-[46px] sm:text-[50px] sm:leading-[60px] lg:text-[60px] lg:leading-[72px] font-medium tracking-[-1.5px]">
                         End - to - End
-                        <span class="text-red-500 tracking-[-1.5px]">
-                            <div>Services</div>
-                        </span>
+                        <span class="text-[#FF000C] tracking-[-1.5px]">
+    <div>Services</div>
+</span>
                     </h1>
                 </div>
 
                 <!-- PARAGRAPH -->
                 <div class="w-full max-w-[768px] min-h-[78px] mt-[24px]">
                     <p class="text-white text-[18px] leading-[30px] sm:text-[22px] sm:leading-[34px] lg:text-[24px] lg:leading-[39px] font-normal">
-                        We don’t just sell software. We provide comprehensive solutions
-                        to ensure your digital signage network operates flawlessly.
+                         We provide comprehensive solutions
+                        to ensure your Digital Signage Network operates flawlessly.
                     </p>
                 </div>
 
@@ -145,15 +173,16 @@
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
-                        <h3 class="text-[24px] leading-[32px] font-medium text-[#101828]">
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
                             Network Operations Center (NOC)
                         </h3>
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
                         <p class="text-[16px] leading-[26px] text-[#4A5565]">
-                            Our state-of-the-art NOC monitors your entire digital signage network 24/7. We detect and
-                            resolve issues before they affect your business.
+                            Our state-of-the-art NOC monitors your digital signage
+                             network 24/7, detecting and resolving issues before they impact operations.
+
                         </p>
                     </div>
 
@@ -169,15 +198,15 @@
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
-                        <h3 class="text-[24px] leading-[32px] font-medium text-[#101828]">
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
                             Content Management Strategy
                         </h3>
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
                         <p class="text-[16px] leading-[26px] text-[#4A5565]">
-                            Our creative and strategy teams work with you to develop dynamic content calendars, design
-                            templates, and ensure your messaging is fresh and engaging.
+                          Our creative and strategy teams collaborate with you to build dynamic content calendars, design templates, and engaging messaging experiences.
+
                         </p>
                     </div>
 
@@ -193,15 +222,17 @@
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
-                        <h3 class="text-[24px] leading-[32px] font-medium text-[#101828]">
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
                             Hardware as a Service (HaaS)
                         </h3>
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
                         <p class="text-[16px] leading-[26px] text-[#4A5565]">
-                            Eliminate massive upfront capital costs. Our HaaS model provides premium displays, media
-                            players, and mounts for a predictable monthly fee.
+                            Reduce upfront infrastructure costs with our HaaS model, which includes premium displays, media players, 
+                            and mounting solutions for a predictable monthly fee.
+
+
                         </p>
                     </div>
 
@@ -217,15 +248,16 @@
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
-                        <h3 class="text-[24px] leading-[32px] font-medium text-[#101828]">
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
                             Custom Software Integration
                         </h3>
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
                         <p class="text-[16px] leading-[26px] text-[#4A5565]">
-                            Need your screens to display live inventory, emergency alerts, or POS data? Our engineering
-                            team builds custom API integrations.
+                            
+Need your screens to display live inventory, emergency alerts, or POS data? Our engineering team develops custom API integrations tailored to your operational needs.
+
                         </p>
                     </div>
 
@@ -241,15 +273,37 @@
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
-                        <h3 class="text-[24px] leading-[32px] font-medium text-[#101828]">
-                            White-Glove Installation
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
+                            White-Labelling <br> Solutions
                         </h3>
                     </div>
 
                     <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
                         <p class="text-[16px] leading-[26px] text-[#4A5565]">
-                            From site surveys to mounting and configuration, our certified installation teams handle the
-                            entire deployment process seamlessly.
+                            From planning and installation to final deployment, our certified experts deliver seamless white-label solutions with precision, reliability, and efficiency.
+                        </p>
+                    </div>
+                    
+
+                </div>
+
+                <!-- CARD 6 -->
+                <div class="signage3-service-card w-full max-w-[373.33px] h-[356px] mx-auto bg-white rounded-[24px] border border-[#E5E7EB] relative">
+
+                    <div
+                        class="w-[56px] h-[56px] absolute top-[33px] left-[33px] rounded-[16px] border border-[#BEDBFF] bg-[#EFF6FF] flex items-center justify-center">
+                        <img src="{{ asset('icons/cloud.svg') }}">
+                    </div>
+
+                    <div class="w-[calc(100%-66px)] absolute top-[113px] left-[33px]">
+                        <h3 class="text-[24px] leading-[32px] font-bold text-[#101828]">
+                            Software as a Service (SaaS)
+                        </h3>
+                    </div>
+
+                    <div class="w-[calc(100%-66px)] absolute top-[193px] left-[33px]">
+                        <p class="text-[16px] leading-[26px] text-[#4A5565]">
+                            Access our cloud-based digital signage software with simple subscriptions, regular updates, secure hosting, and scalable management for every screen.
                         </p>
                     </div>
 
@@ -257,9 +311,9 @@
 
             </div>
         </section>
-       
+
         <!-- ================= NOC SECTION ================= -->
-        <section class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] min-h-[519px] bg-[#F9FAFB] border-t border-[#E5E7EB] mt-[96px] pt-16 lg:pt-[97px] px-4 sm:px-6 lg:px-[53.5px]">
+        <section class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] min-h-[519px] bg-[#F9FAFB] border-t border-[#E5E7EB] pt-16 lg:pt-[97px] px-4 sm:px-6 lg:px-[53.5px]">
 
             <!-- ================= INNER ================= -->
             <div class="w-full max-w-[1280px] mx-auto">
@@ -269,7 +323,7 @@
 
                     <!-- HEADING -->
                     <div class="w-full min-h-[48px] text-center">
-                        <h2 class="text-[36px] leading-[40px] sm:text-[42px] sm:leading-[44px] lg:text-[48px] lg:leading-[48px] font-medium text-[#101828]">
+                        <h2 class="text-[36px] leading-[40px] sm:text-[42px] sm:leading-[44px] lg:text-[48px] lg:leading-[48px] font-bold text-[#101828]">
                             How Our NOC Works
                         </h2>
                     </div>
@@ -304,7 +358,7 @@
                         <!-- CONTENT -->
                         <div class="absolute top-[49px] left-[33px] w-[254px] text-center">
 
-                            <h4 class="text-[20px] leading-[28px] font-medium text-[#101828]">
+                            <h4 class="text-[20px] leading-[28px] font-bold text-[#101828]">
                                 Continuous Monitoring
                             </h4>
 
@@ -328,7 +382,7 @@
 
                         <div class="absolute top-[49px] left-[33px] w-[254px] text-center">
 
-                            <h4 class="text-[20px] leading-[28px] font-medium text-[#101828]">
+                            <h4 class="text-[20px] leading-[28px] font-bold text-[#101828]">
                                 Automated Alerts
                             </h4>
 
@@ -352,7 +406,7 @@
 
                         <div class="absolute top-[49px] left-[33px] w-[254px] text-center">
 
-                            <h4 class="text-[20px] leading-[28px] font-medium text-[#101828]">
+                            <h4 class="text-[20px] leading-[28px] font-bold text-[#101828]">
                                 Rapid Resolution
                             </h4>
 
@@ -369,8 +423,38 @@
             </div>
         </section>
 
+        <!-- ================= CTA SECTION ================= -->
+        <section class="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] border-y border-[#C7E7FF] bg-[linear-gradient(135deg,#2BA7E3_0%,#3B82F6_100%)] px-4 sm:px-6">
+            <div class="mx-auto flex w-full max-w-[1280px] justify-center py-10 sm:py-12 lg:py-14">
+                <div class="w-full max-w-[640px] text-center text-white">
+                    <h2 class="text-[24px] font-bold leading-[32px] sm:text-[30px] sm:leading-[38px] lg:text-[36px] lg:leading-[44px]">
+                        Transform Your Business With Smart Digital Signage
+                    </h2>
+
+                    <p class="mx-auto mt-3 max-w-[480px] text-[15px] leading-[24px] text-white/90 sm:text-[16px] sm:leading-[26px]">
+                        Connect with our experts to discuss Digital Signage
+                    </p>
+
+                    <div class="mt-5 flex flex-col items-center gap-3 text-[15px] font-medium leading-[22px] sm:text-[16px] sm:leading-[24px]">
+                        <a href="mailto:info@thelocads.com" class="transition hover:text-white/80">
+                            Email: info@thelocads.com
+                        </a>
+                        <a href="tel:+919911916600" class="transition hover:text-white/80">
+                            Call: +91 9911916600
+                        </a>
+                    </div>
+
+                    <div class="mt-7 flex justify-center">
+                        <a href="{{ route('contact.alt') }}" class="inline-flex min-h-[42px] items-center justify-center rounded-full bg-white px-6 text-[15px] font-bold leading-[22px] text-[#155DFC] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.35)] transition hover:bg-[#EFF6FF]">
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- ================= FOOTER ================= -->
-        @include('partials.site-footer')
+        @include('components.footer.main-footer', ['marginTop' => 'mt-3 sm:mt-4'])
 
 </body>
 

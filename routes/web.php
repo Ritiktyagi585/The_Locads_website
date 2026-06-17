@@ -1,11 +1,12 @@
 <?php
 
-use App\Http\Controllers\BlogController;
-use App\Http\Controllers\PageController;
-use App\Http\Controllers\ProductController;
-use App\Http\Controllers\AuthController;
-use App\Http\Controllers\EnquiryController;
-use App\Http\Controllers\LicenseController;
+use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EnquiryController;
+use App\Http\Controllers\Admin\LicenseController;
+use App\Http\Controllers\Admin\ProductController;
+use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Frontend\BlogController;
+use App\Http\Controllers\Frontend\PageController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -13,6 +14,9 @@ use Illuminate\Support\Facades\Route;
 | Static Pages
 |--------------------------------------------------------------------------
 */
+Route::get('/test', function () {
+    return view('index');
+});
 Route::controller(PageController::class)->group(function () {
     Route::get('/', 'home')->name('home');
     Route::redirect('/home', '/');
@@ -24,14 +28,23 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/book-demo', 'bookDemo')->name('contact.alt');
     Route::redirect('/contact-alt', '/book-demo');
     Route::get('/faq', 'faq')->name('faq');
+    Route::get('/privacy-policy', 'privacyPolicy')->name('privacy.policy');
+    Route::get('/terms-of-service', 'termsOfService')->name('terms.service');
 });
 Route::get('/dashboard/enquiries', [EnquiryController::class, 'index'])
     ->middleware('auth')
     ->name('enquiries.index');
+Route::get('/dashboard/licence', [EnquiryController::class, 'licence'])
+    ->middleware('auth')
+    ->name('licence.index');
+Route::put('/dashboard/licence/{enquiry}', [EnquiryController::class, 'updateLicence'])
+    ->middleware('auth')
+    ->name('licence.update');
 Route::put('/dashboard/enquiries/{enquiry}', [EnquiryController::class, 'update'])
     ->middleware('auth')
     ->name('enquiries.update');
 Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+Route::post('/lead-capture', [EnquiryController::class, 'storeLeadCapture'])->name('lead.capture.store');
 Route::post('/licence', [LicenseController::class, 'store'])->name('licence.store');
 
 /*
@@ -83,7 +96,7 @@ Route::redirect('/login', '/admin');
 Route::post('/admin', [AuthController::class, 'login'])->middleware('guest');
 
 // Dashboard (protected)
-Route::get('/dashboard', [AuthController::class, 'dashboard'])
+Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware('auth')
     ->name('dashboard');
 

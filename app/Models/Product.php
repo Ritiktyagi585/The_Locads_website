@@ -3,9 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Product extends Model
 {
+    use SoftDeletes;
+
     protected $fillable = [
         'type',
         'name',
@@ -22,6 +25,7 @@ class Product extends Model
         'features',
         'specifications',
         'image_path',
+        'specsheet_path',
     ];
 
     protected $casts = [

@@ -15,7 +15,7 @@ class ProductCatalog
         foreach ($this->defaultProducts() as $product) {
             $productAttributes = collect($product)->except('legacy_slugs')->all();
 
-            $existingProduct = Product::query()
+            $existingProduct = Product::withTrashed()
                 ->where('slug', $productAttributes['slug'])
                 ->orWhere('sku', $productAttributes['sku'])
                 ->first();
@@ -25,10 +25,14 @@ class ProductCatalog
                 continue;
             }
 
+            if ($existingProduct->trashed()) {
+                continue;
+            }
+
             $updates = [];
 
             if (in_array($existingProduct->slug, $product['legacy_slugs'] ?? [], true)
-                && !Product::query()->where('slug', $productAttributes['slug'])->whereKeyNot($existingProduct->getKey())->exists()) {
+                && !Product::withTrashed()->where('slug', $productAttributes['slug'])->whereKeyNot($existingProduct->getKey())->exists()) {
                 $updates['slug'] = $productAttributes['slug'];
             }
 
@@ -65,6 +69,18 @@ class ProductCatalog
         return $this->all()->where('type', 'product')->values();
     }
 
+    public function activeProducts(): Collection
+    {
+        return $this->all()
+            ->where('status', 'active')
+            ->values();
+    }
+
+    public function activeNormalProducts(): Collection
+    {
+        return $this->activeProducts()->where('type', 'product')->values();
+    }
+
     public function normalProductsForPublicPages(): Collection
     {
         return $this->normalProducts()
@@ -75,6 +91,11 @@ class ProductCatalog
     public function rentProducts(): Collection
     {
         return $this->all()->where('type', 'rent')->values();
+    }
+
+    public function activeRentProducts(): Collection
+    {
+        return $this->activeProducts()->where('type', 'rent')->values();
     }
 
     public function byCategory(string $category): Collection
@@ -97,6 +118,23 @@ class ProductCatalog
             })
             ->values();
     }
+
+    public function activeByCategories(array $categories): Collection
+    {
+        $normalizedCategories = collect($categories)
+            ->map(fn (mixed $category) => Str::lower(trim((string) $category)))
+            ->filter()
+            ->values();
+
+        return $this->activeProducts()
+            ->filter(function (array $product) use ($normalizedCategories) {
+                $productCategory = Str::lower(trim((string) ($product['category'] ?? '')));
+
+                return $productCategory !== '' && $normalizedCategories->contains($productCategory);
+            })
+            ->values();
+    }
+
 
     public function rentProductsForPublicPages(): Collection
     {
@@ -138,19 +176,30 @@ class ProductCatalog
         return $this->all()->firstWhere('slug', $slug);
     }
 
-    public function create(array $attributes, ?UploadedFile $image = null): array
+    public function existsWithTrashedBySlug(string $slug): bool
+    {
+        return Product::withTrashed()->where('slug', $slug)->exists();
+    }
+
+    public function findActiveBySlug(string $slug): ?array
+    {
+        return $this->activeProducts()->firstWhere('slug', $slug);
+    }
+
+    public function create(array $attributes, ?UploadedFile $image = null, ?UploadedFile $specsheet = null): array
     {
         $product = $this->mapAttributes($attributes);
         $product['slug'] = $this->makeUniqueSlug(
             $product['name'],
-            Product::query()->pluck('slug')->all()
+            Product::withTrashed()->pluck('slug')->all()
         );
         $product['image_path'] = $image ? $this->storeImage($image) : null;
+        $product['specsheet_path'] = $specsheet ? $this->storeSpecsheet($specsheet) : null;
 
         return $this->serializeProduct(Product::query()->create($product));
     }
 
-    public function update(string $id, array $attributes, ?UploadedFile $image = null): ?array
+    public function update(string $id, array $attributes, ?UploadedFile $image = null, ?UploadedFile $specsheet = null): ?array
     {
         $product = Product::query()->find($id);
 
@@ -161,12 +210,17 @@ class ProductCatalog
         $updatedProduct = $this->mapAttributes($attributes);
         $updatedProduct['slug'] = $this->makeUniqueSlug(
             $updatedProduct['name'],
-            Product::query()->whereKeyNot($product->getKey())->pluck('slug')->all()
+            Product::withTrashed()->whereKeyNot($product->getKey())->pluck('slug')->all()
         );
 
         if ($image) {
             $this->deleteImage($product->image_path);
             $updatedProduct['image_path'] = $this->storeImage($image);
+        }
+
+        if ($specsheet) {
+            $this->deleteSpecsheet($product->specsheet_path);
+            $updatedProduct['specsheet_path'] = $this->storeSpecsheet($specsheet);
         }
 
         $product->fill($updatedProduct)->save();
@@ -183,6 +237,7 @@ class ProductCatalog
         }
 
         $this->deleteImage($product->image_path);
+        $this->deleteSpecsheet($product->specsheet_path);
         $product->delete();
 
         return true;
@@ -301,6 +356,17 @@ class ProductCatalog
         return 'uploads/products/' . $filename;
     }
 
+    private function storeSpecsheet(UploadedFile $specsheet): string
+    {
+        $directory = public_path('uploads/specs');
+        File::ensureDirectoryExists($directory);
+
+        $filename = now()->format('YmdHis') . '-' . Str::random(8) . '.' . $specsheet->getClientOriginalExtension();
+        $specsheet->move($directory, $filename);
+
+        return 'uploads/specs/' . $filename;
+    }
+
     private function deleteImage(?string $imagePath): void
     {
         if (!$imagePath || !Str::startsWith($imagePath, 'uploads/products/')) {
@@ -308,6 +374,19 @@ class ProductCatalog
         }
 
         $fullPath = public_path($imagePath);
+
+        if (File::exists($fullPath)) {
+            File::delete($fullPath);
+        }
+    }
+
+    private function deleteSpecsheet(?string $specsheetPath): void
+    {
+        if (!$specsheetPath || !Str::startsWith($specsheetPath, 'uploads/specs/')) {
+            return;
+        }
+
+        $fullPath = public_path($specsheetPath);
 
         if (File::exists($fullPath)) {
             File::delete($fullPath);
@@ -333,6 +412,7 @@ class ProductCatalog
             'features' => $product->features ?? [],
             'specifications' => $product->specifications ?? [],
             'image_path' => $product->image_path,
+            'specsheet_path' => $product->specsheet_path,
             'created_at' => optional($product->created_at)?->toIso8601String(),
             'updated_at' => optional($product->updated_at)?->toIso8601String(),
         ];
@@ -384,7 +464,7 @@ class ProductCatalog
                 'billing_period' => 'month',
                 'best_for' => 'Retail, offices, reception areas',
                 'short_description' => 'Commercial-grade indoor 4K display for customer-facing signage environments.',
-                'description' => 'Commercial-grade indoor 4K display for retail, corporate, and customer-facing signage environments.',
+                'description' => 'A commercial-grade 4K display designed for retail, corporate, and customer-facing digital signage environments.',
                 'features' => [
                     '4K UHD commercial panel',
                     'Slim bezel design',

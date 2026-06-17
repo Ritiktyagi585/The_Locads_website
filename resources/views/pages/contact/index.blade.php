@@ -4,11 +4,39 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  @include('partials.seo-meta', [
-      'title' => 'Contact The Locads | Request a Demo',
-      'description' => 'Contact The Locads to request a demo, ask questions, or get help choosing the right digital signage solution.',
-      'keywords' => 'contact The Locads, request demo, signage consultation, digital signage contact'
-  ])
+ @include('components.seo.seo-meta', [
+
+    'title' => 'Contact The Locads | Digital Signage Consultation & Demo',
+
+    'description' => 'Contact The Locads for digital signage solutions, smart display consultations, product demos, installation support, and business enquiries across India.',
+
+    'keywords' => 'contact The Locads, digital signage consultation, signage support, request demo, smart display solutions, LED display enquiry, digital signage company India, signage installation support, commercial display solutions',
+
+    'author' => 'The Locads',
+
+    'robots' => 'index, follow',
+
+    'canonical' => url()->current(),
+
+    'og_title' => 'Contact The Locads | Request a Digital Signage Demo',
+
+    'og_description' => 'Get in touch with The Locads for smart digital signage solutions, product demos, and expert consultation.',
+
+    'og_image' => asset('icons/og-image.jpg'),
+
+    'og_url' => url()->current(),
+
+    'og_type' => 'website',
+
+    'twitter_card' => 'summary_large_image',
+
+    'twitter_title' => 'Contact The Locads | Digital Signage Experts',
+
+    'twitter_description' => 'Talk to The Locads team for digital signage consultation, support, and demo requests.',
+
+    'twitter_image' => asset('icons/og-image.jpg')
+
+])
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     .page-sections > section + section {
@@ -23,13 +51,13 @@
   </style>
 </head>
 
-<body class="bg-white">
+<body class="bg-white overflow-x-hidden">
 
   <!-- 🔷 TOP LEVEL DIV -->
   <div class="page-sections w-full max-w-[1387px] mx-auto border-b border-black/10">
 
     <!-- 🔷 HEADER -->
-        @include('partials.signage-header', ['currentPage' => 8])
+        @include('components.header.signage-header', ['currentPage' => 8])
 
 
     <!-- 🔷 SECOND DIV (MAIN SECTION) -->
@@ -49,7 +77,7 @@
 
               Let’s
               <span
-                class="bg-gradient-to-r from-[#8B2C8F] to-[#2563EB] bg-clip-text text-transparent tracking-[-1.8px]">
+                class="bg-clip-text text-transparent tracking-[-1.8px]" style="background-image: linear-gradient(90deg, #A21D76 0%, #155DFC 100%); background-size: 116% 100%; background-position: left center;">
                 Connect
               </span>
 
@@ -63,7 +91,7 @@
             <p class="w-full max-w-[694px] min-h-[32px] text-center 
       text-[16px] sm:text-[20px] lg:text-[24px] font-normal leading-7 lg:leading-[32px] tracking-[0px] text-[#364153]">
 
-              Ready to transform your space? Our experts are here to help.
+              Ready to transform your space? our experts are here to help.
 
             </p>
 
@@ -107,8 +135,7 @@
                     </p>
 
                     <p class="text-[14px] sm:text-[16px] leading-[24px] text-[#4A5565] w-full max-w-[266px]">
-                      712 A Tower C<br>
-                      Cybar Park Noida 62 (UP)
+                      Noida Uttar Pardesh, India
                     </p>
 
                   </div>
@@ -161,7 +188,7 @@
             </div>
 
             <!-- 🔷 SUPPORT CARD -->
-            <div
+            <!-- <div
               class="w-full min-h-[178px] border border-[#E5E7EB] rounded-[24px] px-5 sm:px-7 lg:px-[33px] pt-6 lg:pt-[33px] pb-6 flex flex-col items-center lg:items-start text-center lg:text-left gap-[16px] bg-white">
 
               <p class="text-[20px] font-bold leading-[28px] text-[#101828]">
@@ -176,7 +203,9 @@
                 +91 9911916600
               </p>
 
-            </div>
+            </div> -->
+
+            <x-contact.location-map />
 
           </div>
           <!-- 🔷 RIGHT FORM CARD -->
@@ -205,16 +234,18 @@
               <form method="POST" action="{{ route('enquiries.store') }}" class="w-full flex flex-col gap-[24px]">
                 @csrf
                 <input type="hidden" name="source_page" value="contact" />
+                <input type="hidden" name="product_category" value="{{ request('product_category') }}" />
+                <input type="hidden" name="product_name" value="{{ request('product_name') }}" />
 
                 <!-- 🔷 FIRST + LAST NAME -->
                 <div class="w-full min-h-[74px] flex flex-col sm:flex-row gap-4 lg:gap-[24px]">
 
                   <!-- FIRST NAME -->
                   <div class="w-full sm:w-[195px] min-h-[74px] flex flex-col gap-[4px]">
-                    <label class="text-[14px] font-medium leading-[20px] text-[#4A5565]">
+                    <label class="h-[17px] text-[14px] font-medium leading-[17px] text-[#4A5565]">
                       First Name
                     </label>
-                    <input name="first_name" value="{{ old('first_name') }}" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px]" />
+                    <input name="first_name" value="{{ old('first_name') }}" placeholder="John" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px] text-[16px] leading-[24px] text-[#101828] placeholder:text-[#8A8F98]" />
                   </div>
 
                   <!-- LAST NAME -->
@@ -241,6 +272,21 @@
                     Company Name
                   </label>
                   <input name="company_name" value="{{ old('company_name') }}" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px]" />
+                </div>
+
+                <!-- ENQUIRY -->
+                <div class="w-full min-h-[74px] flex flex-col gap-[4px]">
+                  <label class="text-[14px] font-medium leading-[20px] text-[#4A5565]">
+                    Enquiry
+                  </label>
+                  <select name="enquiry_type" class="w-full h-[50px] border border-[#E5E7EB] rounded-[14px] px-[16px] bg-white text-[#101828]" required>
+                    <option value="product" @selected(old('enquiry_type', 'product') === 'product')>Product</option>
+                    <option value="franchise" @selected(old('enquiry_type') === 'franchise')>Franchise</option>
+                    <option value="demo" @selected(old('enquiry_type') === 'demo')>Demo</option>
+                    <option value="sell" @selected(old('enquiry_type') === 'sell')>Sell</option>
+                    <option value="rent" @selected(old('enquiry_type') === 'rent')>Rental</option>
+                    <option value="ticket" @selected(old('enquiry_type') === 'ticket')>Ticket</option>
+                  </select>
                 </div>
 
                 <!-- 🔷 HOW CAN WE HELP -->
@@ -275,7 +321,7 @@
 
 
     <!-- 🔷 THIRD DIV (FOOTER) -->
-    @include('partials.site-footer')
+    @include('components.footer.main-footer')
 
 </body>
 

@@ -3,12 +3,37 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  @include('partials.seo-meta', [
-      'title' => 'Rental Products | The Locads CRM',
-      'description' => 'Internal rental product manager for The Locads inventory, pricing, and listing control.',
-      'keywords' => 'rental products, The Locads CRM, rental inventory',
-      'robots' => 'noindex,nofollow'
-  ])
+  @include('components.seo.seo-meta', [
+    'title' => 'Digital Signage Rental Products | The Locads',
+
+    'description' => 'Explore The Locads rental products including digital signage displays, media players, commercial screens, and rent-ready signage solutions for events, campaigns, and temporary deployments.',
+
+    'keywords' => 'digital signage rental products, display rental solutions, commercial screen rental, signage hardware rental, media player rental, LED display rental, event display rental, The Locads rentals, digital signage products for rent',
+
+    'author' => 'The Locads',
+
+    'robots' => 'index, follow',
+
+    'canonical' => url()->current(),
+
+    'og_title' => 'Digital Signage Rental Products | The Locads',
+
+    'og_description' => 'Browse rent-ready digital signage displays, commercial screens, media players, and signage hardware solutions from The Locads.',
+
+    'og_image' => asset('icons/og-image.jpg'),
+
+    'og_url' => url()->current(),
+
+    'og_type' => 'website',
+
+    'twitter_card' => 'summary_large_image',
+
+    'twitter_title' => 'Digital Signage Rental Products | The Locads',
+
+    'twitter_description' => 'Rent-ready signage hardware and display solutions for events, campaigns, and temporary deployments.',
+
+    'twitter_image' => asset('icons/og-image.jpg')
+])
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -55,14 +80,25 @@
       width: 0;
       height: 0;
     }
+    .admin-logo,
+    .admin-logo:hover,
+    .admin-logo img,
+    .admin-logo img:hover {
+      animation: none !important;
+      bottom: auto !important;
+      top: auto !important;
+      margin-top: 0 !important;
+      transform: none !important;
+      transition: none !important;
+    }
   </style>
 </head>
-<body class="bg-[#F9FAFB] font-sans text-[#364153]">
+<body class="overflow-x-hidden bg-[#F9FAFB] font-sans text-[#364153]">
 @php
   $formProduct = $editingProduct ?? null;
   $hasFormErrors = $errors->any();
   $licenseSlug = (string) request()->route('productSlug', '');
-  $isLicenceSidebarActive = request()->routeIs('products.index-g', 'products.show', 'products.show-b')
+  $isLicenceSidebarActive = request()->routeIs('licence.index', 'products.index-g', 'products.show', 'products.show-b')
       || (request()->routeIs('products.detail') && str_contains(strtolower($licenseSlug), 'licen'));
   $sidebarActiveClass = 'bg-brand text-white transition hover:bg-red-500';
   $sidebarInactiveClass = 'text-[#4A5565] transition hover:bg-slate-50 hover:text-[#101828]';
@@ -71,8 +107,8 @@
 <div class="flex h-screen overflow-hidden bg-[#F9FAFB]">
   <aside class="hidden w-[234px] shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white md:flex">
     <div class="border-b border-slate-100 px-4 pb-4 pt-5">
-      <div class="flex h-[66px] items-center justify-center">
-        <img src="{{ asset('icons/locadsicon.jpeg') }}" alt="TheLocads Logo" class="h-full w-full max-w-[173px] object-contain">
+      <div class="admin-logo flex h-[66px] items-center justify-center" style="transform:none!important;transition:none!important;animation:none!important;">
+        <img src="{{ asset('icons/locadsicon.jpeg') }}" alt="TheLocads Logo" class="pointer-events-none h-full w-full max-w-[173px] object-contain" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
       </div>
     </div>
 
@@ -89,7 +125,7 @@
         <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         Ticket Enquiry
       </a>
-      <a href="{{ route('products.index-g') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $isLicenceSidebarActive ? $sidebarActiveClass : $sidebarInactiveClass }}">
+      <a href="{{ route('licence.index') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $isLicenceSidebarActive ? $sidebarActiveClass : $sidebarInactiveClass }}">
         <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
         Licence
       </a>
@@ -127,9 +163,9 @@
         </div>
       </div>
     </header>
-    @include('partials.admin-mobile-nav')
+    @include('components.navbar.admin-mobile-navbar')
 
-    <main class="flex-1 overflow-y-auto bg-[#F9FAFB] p-4 sm:p-6">
+    <main class="flex-1 overflow-x-hidden overflow-y-auto bg-[#F9FAFB] p-4 sm:p-6">
       <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 class="text-[21px] font-medium tracking-[-0.02em] text-[#101828]">Rental Products</h1>
@@ -186,7 +222,7 @@
         </select>
       </div>
 
-      <div class="mb-3 flex items-center justify-end gap-2">
+      <div class="mb-3 hidden items-center justify-end gap-2">
         <button type="button" onclick="scrollRentalProducts(-1)" class="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-500 shadow-sm transition hover:bg-slate-50 hover:text-[#101828]" aria-label="Previous rental products">
           <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none"><path d="M15 19l-7-7 7-7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
@@ -195,7 +231,7 @@
         </button>
       </div>
 
-      <div id="productsGrid" class="rental-products-slider flex snap-x snap-mandatory gap-4 overflow-x-auto overflow-y-hidden pb-3">
+      <div id="productsGrid" class="grid min-w-0 grid-cols-1 gap-4 pb-3 lg:grid-cols-3">
         @foreach ($products as $product)
           @php
             $featureText = implode(' | ', array_slice($product['features'] ?? [], 0, 3));
@@ -215,7 +251,7 @@
               'specifications' => $product['specifications'] ?? [],
             ];
           @endphp
-          <div class="product-card w-[min(312px,82vw)] shrink-0 snap-start cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft sm:w-[332px] xl:w-[352px]" data-url="{{ route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]) }}" data-name="{{ strtolower($product['name']) }}" data-search="{{ strtolower(trim($product['name'] . ' ' . $product['sku'] . ' ' . $product['category'])) }}" data-category="{{ strtolower(trim($product['category'])) }}" data-status="{{ strtolower($product['status']) }}">
+          <div class="product-card min-w-0 cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft" data-url="{{ route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]) }}" data-name="{{ strtolower($product['name']) }}" data-search="{{ strtolower(trim($product['name'] . ' ' . $product['sku'] . ' ' . $product['category'])) }}" data-category="{{ strtolower(trim($product['category'])) }}" data-status="{{ strtolower($product['status']) }}">
             <div class="relative h-44 bg-gradient-to-br from-slate-50 to-red-50">
               @if (!empty($product['image_path']))
                 <img src="{{ asset($product['image_path']) }}" alt="{{ $product['name'] }}" class="h-full w-full object-cover">
