@@ -105,10 +105,10 @@
             <div class="w-full max-w-[1184px] mx-auto grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-[24px]">
                 <div
                     class="w-full max-w-[373.33px] h-auto bg-white rounded-[16px] border border-[#E5E7EB] mx-auto cursor-pointer transition hover:shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
-                    onclick="window.location='{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent', 'return_to' => request()->fullUrl()]) }}'"
+                    onclick="window.location='{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent']) }}'"
                     role="link"
                     tabindex="0"
-                    onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); window.location='{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent', 'return_to' => request()->fullUrl()]) }}'; }">
+                    onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); window.location='{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent']) }}'; }">
 
                     <!-- IMAGE -->
                     <div class="w-full aspect-[371.33/224] bg-[#F3F4F6] rounded-t-[16px]"><img class="w-full h-full object-cover rounded-[14px]"
@@ -180,7 +180,7 @@
 
                                 <!-- BUTTON -->
                                 <a
-                                    href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent', 'return_to' => request()->fullUrl()]) }}"
+                                    href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent']) }}"
                                     class="w-full sm:w-[261.33px] h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center">
                                     <span class="text-white text-[14px] font-medium">
                                         View Details
@@ -205,10 +205,10 @@
                 <!-- ================= CARD ================= -->
                 <div
                     class="w-full max-w-[373.33px] h-auto bg-white rounded-[16px] border border-[#E5E7EB] mx-auto cursor-pointer transition hover:shadow-[0_12px_32px_rgba(15,23,42,0.12)]"
-                    onclick="window.location='{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence', 'return_to' => request()->fullUrl()]) }}'"
+                    onclick="window.location='{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence']) }}'"
                     role="link"
                     tabindex="0"
-                    onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); window.location='{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence', 'return_to' => request()->fullUrl()]) }}'; }">
+                    onkeydown="if(event.key==='Enter' || event.key===' '){ event.preventDefault(); window.location='{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence']) }}'; }">
 
                     <!-- IMAGE -->
                     <div class="w-full aspect-[371.33/224] bg-[#F3F4F6] rounded-t-[16px]"><img class="w-full h-full object-cover rounded-[14px]"
@@ -280,7 +280,7 @@
 
                                 <!-- BUTTON -->
                                 <a
-                                    href="{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence', 'return_to' => request()->fullUrl()]) }}"
+                                    href="{{ route('products.detail', ['productSlug' => 'pen-drive-software-licence']) }}"
                                     class="w-full sm:w-[261.33px] h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center">
                                     <span class="text-white text-[14px] font-medium">
                                         View Details

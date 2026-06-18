@@ -126,8 +126,12 @@ class ProductController extends Controller
         ]);
     }
 
-    public function showProduct(Request $request, string $productSlug, ProductCatalog $catalog): View
+    public function showProduct(Request $request, string $productSlug, ProductCatalog $catalog): View|RedirectResponse
     {
+        if ($request->query->has('return_to')) {
+            return redirect()->route('products.detail', ['productSlug' => $productSlug]);
+        }
+
         $catalog->ensureDefaultProducts();
 
         $product = $catalog->findActiveBySlug($productSlug);

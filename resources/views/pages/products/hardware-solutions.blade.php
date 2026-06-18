@@ -189,7 +189,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-displays', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-displays']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -292,7 +292,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-display-43-rent', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-display-43-rent']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -394,7 +394,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-displays', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'pro-series-4k-displays']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -495,7 +495,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'high-bright-window-displays', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'high-bright-window-displays']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -596,7 +596,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'high-bright-window-display-55-rent', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'high-bright-window-display-55-rent']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -697,7 +697,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-players', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-players']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -791,7 +791,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-player-i5-rent', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-player-i5-rent']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -880,7 +880,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div
@@ -969,7 +969,7 @@
                             <div class="w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent', 'return_to' => request()->fullUrl()]) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
+                                <a href="{{ route('products.detail', ['productSlug' => 'cloud-cms-license-annual-rent']) }}" class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center"><span class="text-white text-[14px] font-medium">View Details</span></a>
 
                                 <!-- CART BUTTON -->
                                 <div

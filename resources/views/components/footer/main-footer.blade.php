@@ -39,7 +39,7 @@
                 <a href="{{ route('signage') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Franchise Program</a>
                 <a href="{{ route('blog.index') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Blog</a>
                 <a href="{{ route('faq') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">FAQ</a>
-                <a href="{{ route('contact.alt') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Contact</a>
+                <a href="{{ route('contact') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Contact</a>
             </div>
 
             <div class="flex w-full min-w-0 flex-col gap-[16px]">

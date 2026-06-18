@@ -160,7 +160,7 @@
                 </div>
 
                 <div class="mt-auto px-6 sm:px-8 pb-[32px]">
-                    <a href="{{ route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]) }}" class="w-full h-[50px] border border-[#D1D5DC] rounded-[14px] flex items-center justify-center">
+                    <a href="{{ route('products.detail', ['productSlug' => $product['slug']]) }}" class="w-full h-[50px] border border-[#D1D5DC] rounded-[14px] flex items-center justify-center">
                         <span class="text-[16px] leading-[24px] font-medium text-[#101828]">
                             View Specs
                         </span>

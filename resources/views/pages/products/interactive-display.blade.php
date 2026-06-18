@@ -22,7 +22,7 @@
     'twitter_description' => 'Indoor digital signage screens and display solutions for modern business spaces.',
     'twitter_image' => asset('icons/og-image.jpg')
 
-]);
+])
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
 
@@ -71,7 +71,7 @@
                     $isRentalProduct = ($product['type'] ?? 'product') === 'rent';
                     $billingPeriod = $product['billing_period'] ?? 'month';
                     $billingLabel = $billingPeriod === 'month' ? 'month' : $billingPeriod;
-                    $productUrl = route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]);
+                    $productUrl = route('products.detail', ['productSlug' => $product['slug']]);
                 @endphp
                 <div class="signage10-card w-[373.33px] h-[569px] max-[1279px]:w-full max-md:h-auto bg-white rounded-[16px] border border-[#E5E7EB]">
                     <div class="signage10-card-image w-[371.33px] h-[224px] max-[1279px]:w-full bg-[#F3F4F6] rounded-t-[16px] overflow-hidden">

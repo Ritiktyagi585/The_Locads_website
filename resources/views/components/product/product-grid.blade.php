@@ -37,7 +37,7 @@
                         $billingPeriod = $product['billing_period'] ?? 'month';
                         $billingLabel = $billingPeriod === 'month' ? 'month' : $billingPeriod;
                         $productUrl = route('products.detail', ['productSlug' => $product['slug']]);
-                        $detailUrl = route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]);
+                        $detailUrl = route('products.detail', ['productSlug' => $product['slug']]);
                         $needsSoftwareLeadForm = in_array($product['slug'] ?? '', $softwareLeadSlugs, true);
                         $softwareLeadResponseType = 'redirect';
 

@@ -220,7 +220,7 @@
               'specifications' => $product['specifications'] ?? [],
             ];
           @endphp
-          <div class="product-card cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft" data-url="{{ route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]) }}" data-name="{{ strtolower($product['name']) }}" data-search="{{ strtolower(trim($product['name'] . ' ' . $product['sku'] . ' ' . $product['category'])) }}" data-category="{{ strtolower(trim($product['category'])) }}" data-status="{{ strtolower($product['status']) }}" data-type="{{ strtolower($product['type']) }}">
+          <div class="product-card cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-soft" data-url="{{ route('products.detail', ['productSlug' => $product['slug']]) }}" data-name="{{ strtolower($product['name']) }}" data-search="{{ strtolower(trim($product['name'] . ' ' . $product['sku'] . ' ' . $product['category'])) }}" data-category="{{ strtolower(trim($product['category'])) }}" data-status="{{ strtolower($product['status']) }}" data-type="{{ strtolower($product['type']) }}">
             <div class="relative h-44 bg-gradient-to-br from-slate-50 to-red-50">
               @if (!empty($product['image_path']))
                 <img src="{{ asset($product['image_path']) }}" alt="{{ $product['name'] }}" class="h-full w-full object-cover">
@@ -246,7 +246,7 @@
                 <div class="mt-1 text-[11px] text-slate-400">{{ $specText }}</div>
               @endif
               <div class="mt-4 flex items-center gap-2">
-                <a href="{{ route('products.detail', ['productSlug' => $product['slug'], 'return_to' => request()->fullUrl()]) }}" class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-600" title="View product page">
+                <a href="{{ route('products.detail', ['productSlug' => $product['slug']]) }}" class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-sky-200 hover:bg-sky-50 hover:text-sky-600" title="View product page">
                   <svg width="14" height="14" fill="none" viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/></svg>
                 </a>
                 <a href="{{ route('products.create', ['edit' => $product['id']]) }}" class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-slate-500 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-600" title="Edit">

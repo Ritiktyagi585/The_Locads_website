@@ -7,7 +7,7 @@
         ['type' => 'products'],
         ['route' => 'industries', 'label' => 'Industries', 'activePages' => [6]],
         ['type' => 'partnership'],
-        ['route' => 'contact.alt', 'label' => 'Contact', 'activePages' => [8, 19]],
+        ['route' => 'contact', 'label' => 'Contact', 'activePages' => [8, 19]],
     ];
     $productDropdownLinks = [
         ['page' => 9, 'route' => 'products.index-c', 'label' => 'All'],

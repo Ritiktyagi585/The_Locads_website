@@ -187,7 +187,7 @@
                             <div class="signage12-card-actions w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch max-md:gap-[8px]">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-players', 'return_to' => request()->fullUrl()]) }}"
+                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-players']) }}"
                                     class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center">
                                     <span class="text-white text-[14px] font-medium">
                                         View Details
@@ -293,7 +293,7 @@
                             <div class="signage12-card-actions w-full h-[42px] flex items-center gap-[8px] max-md:h-auto max-md:flex-col max-md:items-stretch max-md:gap-[8px]">
 
                                 <!-- BUTTON -->
-                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-player-i5-rent', 'return_to' => request()->fullUrl()]) }}"
+                                <a href="{{ route('products.detail', ['productSlug' => 'edge-media-player-i5-rent']) }}"
                                     class="w-[261.33px] max-md:w-full h-[42px] bg-[#155DFC] rounded-[14px] flex items-center justify-center">
                                     <span class="text-white text-[14px] font-medium">
                                         View Details

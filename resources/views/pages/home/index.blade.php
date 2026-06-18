@@ -1209,7 +1209,7 @@
                                 <span class="text-[11px] leading-[14px]">Offices</span>
                             </div>
                             <div class="flex flex-col items-center gap-[7px] text-center">
-                                <span class="text-[23px] leading-none">&#9992;</span>
+                                <span class="flex h-[26px] w-[26px] items-center justify-center text-[23px] leading-none">&#9992;</span>
                                 <span class="text-[11px] leading-[14px]">Airports</span>
                             </div>
                             <div class="flex flex-col items-center gap-[7px] text-center">
