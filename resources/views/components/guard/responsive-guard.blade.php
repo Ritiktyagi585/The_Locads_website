@@ -115,7 +115,7 @@
 
             .locads-scroll-reveal {
                 opacity: 0;
-                transition: opacity 560ms ease-in-out;
+                transition: opacity 320ms ease-out;
             }
 
             .locads-scroll-reveal.locads-scroll-visible {
@@ -124,65 +124,29 @@
 
             .locads-image-zoom {
                 transform: scale(1);
-                transition: transform 420ms ease-in-out;
-                will-change: transform;
-            }
-
-            .locads-image-zoom.locads-image-load-zoom {
-                animation: locads-image-load-zoom 680ms ease-in-out both;
+                transition: transform 220ms ease-out;
             }
 
             .locads-image-zoom:hover {
-                animation: none;
-                transform: scale(1.06);
+                transform: scale(1.03);
             }
 
             :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]),
             :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]),
             button[class*="rounded"]:not([class*="translate"]) {
-                transition: transform 420ms ease-in-out, box-shadow 420ms ease-in-out, background-color 260ms ease-in-out, border-color 260ms ease-in-out, color 260ms ease-in-out;
-                will-change: transform;
+                transition: transform 180ms ease-out, box-shadow 180ms ease-out, background-color 180ms ease-out, border-color 180ms ease-out, color 180ms ease-out;
             }
 
             :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]):hover,
             :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]):hover,
             button[class*="rounded"]:not([class*="translate"]):hover {
-                transform: translateY(-2px) scale(1.02);
+                transform: translateY(-1px);
             }
 
             :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]):active,
             :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]):active,
             button[class*="rounded"]:not([class*="translate"]):active {
                 transform: translateY(0) scale(0.99);
-            }
-
-            @media (prefers-reduced-motion: reduce) {
-                :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]),
-                :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]),
-                button[class*="rounded"]:not([class*="translate"]) {
-                    transition: none;
-                }
-
-                :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]):hover,
-                :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]):hover,
-                button[class*="rounded"]:not([class*="translate"]):hover,
-                :where(a, button)[class*="rounded"][class*="bg-"]:not([class*="translate"]):active,
-                :where(a, button)[class*="rounded"][class*="border"]:not([class*="translate"]):active,
-                button[class*="rounded"]:not([class*="translate"]):active {
-                    transform: none;
-                }
-            }
-
-            @keyframes locads-image-load-zoom {
-                0% {
-                    opacity: 0;
-                    transform: scale(1.045);
-                }
-
-                100% {
-                    opacity: 1;
-                    transform: scale(1);
-                }
             }
 
             @keyframes locads-page-reveal {
@@ -261,15 +225,13 @@
 
             const prepareImageZoom = () => {
                 document.querySelectorAll('img').forEach((image) => {
-                    const source = image.getAttribute('src') || '';
                     const className = image.getAttribute('class') || '';
                     const isDisplayImage = className.includes('object-cover') || (className.includes('w-full') && className.includes('h-full'));
-                    if (source.toLowerCase().includes('.svg') && !isDisplayImage) return;
-                    image.classList.add('locads-image-zoom');
-                    image.classList.add('locads-image-load-zoom');
-                    image.addEventListener('animationend', () => {
-                        image.classList.remove('locads-image-load-zoom');
-                    }, { once: true });
+                    const isLazyImage = image.loading === 'lazy';
+
+                    if (isDisplayImage && isLazyImage) {
+                        image.classList.add('locads-image-zoom');
+                    }
                 });
             };
 

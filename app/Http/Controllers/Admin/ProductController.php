@@ -16,21 +16,21 @@ class ProductController extends Controller
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.digital-signage', [
+        return view('user.products.digital-signage', [
             'dynamicProducts' => $catalog->activeNormalProducts(),
         ]);
     }
 
     public function indexB(): View
     {
-        return view('pages.products.software-solutions');
+        return view('user.products.software-solutions');
     }
 
     public function indexC(ProductCatalog $catalog): View
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.hardware-solutions', [
+        return view('user.products.hardware-solutions', [
             'createdProducts' => $catalog->activeProducts(),
         ]);
     }
@@ -39,7 +39,7 @@ class ProductController extends Controller
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.interactive-display', [
+        return view('user.products.interactive-display', [
             'indoorProducts' => $catalog->activeByCategories([
                 'Indoor Display',
                 'Indoor Displays',
@@ -52,7 +52,7 @@ class ProductController extends Controller
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.led-display', [
+        return view('user.products.led-display', [
             'outdoorProducts' => $catalog->activeByCategories([
                 'Outdoor Display',
                 'Outdoor Displays',
@@ -68,7 +68,7 @@ class ProductController extends Controller
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.video-wall', [
+        return view('user.products.video-wall', [
             'mediaProducts' => $catalog->activeByCategories([
                 'Media Player',
                 'Media Players',
@@ -80,7 +80,7 @@ class ProductController extends Controller
     {
         $catalog->ensureDefaultProducts();
 
-        return view('pages.products.software-licenses', [
+        return view('user.products.software-licenses', [
             'softwareProducts' => $catalog->activeByCategories([
                 'Software',
                 'Software & Licenses',
@@ -99,7 +99,7 @@ class ProductController extends Controller
 
         $rentalProducts = $catalog->activeRentProducts();
 
-        return view('pages.products.rental-products', [
+        return view('user.products.rental-products', [
             'rentalProducts' => $rentalProducts,
         ]);
     }
@@ -110,7 +110,7 @@ class ProductController extends Controller
         $product = $catalog->findActiveBySlug('cloud-cms-license-annual-rent');
         abort_if(!$product && $catalog->existsWithTrashedBySlug('cloud-cms-license-annual-rent'), 404);
 
-        return view('pages.products.product-detail', [
+        return view('user.products.product-detail', [
             'productDetail' => $this->detailFromProduct($product ?? $this->seededProductDetail('cloud-cms-license-annual-rent')),
         ]);
     }
@@ -121,7 +121,7 @@ class ProductController extends Controller
         $product = $catalog->findActiveBySlug('pen-drive-software-licence');
         abort_if(!$product && $catalog->existsWithTrashedBySlug('pen-drive-software-licence'), 404);
 
-        return view('pages.products.product-detail', [
+        return view('user.products.product-detail', [
             'productDetail' => $this->detailFromProduct($product ?? $this->seededProductDetail('pen-drive-software-licence')),
         ]);
     }
@@ -151,7 +151,7 @@ class ProductController extends Controller
             $detail['back_route'] = $returnTo;
         }
 
-        return view('pages.products.product-detail', [
+        return view('user.products.product-detail', [
             'productDetail' => $detail,
         ]);
     }
@@ -182,7 +182,7 @@ class ProductController extends Controller
             $editingProduct = null;
         }
 
-        return view('pages.products.rentals', [
+        return view('user.products.rentals', [
             'products' => $products,
             'stats' => [
                 'total' => $products->count(),
@@ -296,10 +296,11 @@ class ProductController extends Controller
             'seo_description' => $product['short_description'] ?: $product['description'] ?: 'View product details, features, pricing, and specifications from The Locads.',
             'seo_keywords' => trim(($product['name'] ?? '') . ', ' . ($product['category'] ?? '') . ', The Locads product'),
             'description' => $product['description'] ?: ($product['short_description'] ?: 'Detailed product information is available from The Locads team.'),
-            'image' => $product['image_path'] ? asset($product['image_path']) : asset('icons/14pageimg.jpg'),
+            'image' => $product['image_path'] ? asset($product['image_path']) : asset('icons/14pageimg.webp'),
             'specsheet' => !empty($product['specsheet_path']) ? asset($product['specsheet_path']) : null,
             'price' => $this->formatPrice($product),
             'price_label' => ($product['type'] ?? 'product') === 'rent' ? 'Rent Price' : 'Purchase Price',
+            'show_purchase_gst' => ($product['type'] ?? 'product') !== 'rent' && !empty($product['price']),
             'purchase_label' => ($product['type'] ?? 'product') === 'rent' ? 'Request Rental' : 'Purchase Now',
             'category' => $product['category'] ?: 'General',
             'back_route' => $this->backRouteForProduct($product),
@@ -373,7 +374,7 @@ class ProductController extends Controller
                 'seo_description' => 'View Pro Series 4K Display details, features, pricing, and specifications.',
                 'seo_keywords' => 'Pro Series 4K Display, indoor digital signage, The Locads',
                 'description' => 'A commercial-grade 4K display designed for retail, corporate, and customer-facing digital signage environments.',
-                'image' => asset('icons/commercial1.jpg'),
+                'image' => asset('icons/commercial1.webp'),
                 'price' => '₹899',
                 'purchase_label' => 'Purchase Now',
                 'back_route' => route('products.index-d'),
@@ -401,7 +402,7 @@ class ProductController extends Controller
                 'seo_description' => 'View rental details for Pro Series 4K Display from The Locads.',
                 'seo_keywords' => '4K display rental, indoor signage rental, The Locads',
                 'description' => 'Rental-ready 43 inch 4K display package for events, campaigns, retail activations, and temporary signage needs.',
-                'image' => asset('icons/commercial2.jpg'),
+                'image' => asset('icons/commercial2.webp'),
                 'price' => 'On request',
                 'purchase_label' => 'Request Rental',
                 'back_route' => route('products.index-d'),
@@ -428,7 +429,7 @@ class ProductController extends Controller
                 'seo_description' => 'View High-Bright Window Display details for storefront and outdoor-facing signage.',
                 'seo_keywords' => 'high bright window display, outdoor signage, The Locads',
                 'description' => 'High-brightness display designed for storefront windows and daylight-facing signage with strong visibility.',
-                'image' => asset('icons/outdoorimage.jpg'),
+                'image' => asset('icons/outdoorimage.webp'),
                 'price' => '₹1,499',
                 'purchase_label' => 'Purchase Now',
                 'back_route' => route('products.index-e'),
@@ -454,7 +455,7 @@ class ProductController extends Controller
                 'seo_description' => 'View rental details for High-Bright Window Display from The Locads.',
                 'seo_keywords' => 'window display rental, high bright display rental, The Locads',
                 'description' => 'Rental-ready high-bright 55 inch window display for storefront campaigns, outdoor-facing promotions, and events.',
-                'image' => asset('icons/outdoorimage.jpg'),
+                'image' => asset('icons/outdoorimage.webp'),
                 'price' => 'On request',
                 'purchase_label' => 'Request Rental',
                 'back_route' => route('products.index-e'),
@@ -481,7 +482,7 @@ class ProductController extends Controller
                 'seo_description' => 'View Edge Media Player i5 details, features, pricing, and specifications.',
                 'seo_keywords' => 'edge media player, signage player i5, The Locads',
                 'description' => 'Compact i5-powered media player for reliable digital signage playback across single-screen and multi-screen deployments.',
-                'image' => asset('icons/mediaimage.jpg'),
+                'image' => asset('icons/mediaimage.webp'),
                 'price' => '₹699',
                 'purchase_label' => 'Purchase Now',
                 'back_route' => route('products.index-f'),
@@ -507,7 +508,7 @@ class ProductController extends Controller
                 'seo_description' => 'View rental details for Edge Media Player i5 from The Locads.',
                 'seo_keywords' => 'media player rental, signage player rental, The Locads',
                 'description' => 'Rental-ready edge media player for temporary screen deployments, events, and short-term signage projects.',
-                'image' => asset('icons/mediaimage.jpg'),
+                'image' => asset('icons/mediaimage.webp'),
                 'price' => 'On request',
                 'purchase_label' => 'Request Rental',
                 'back_route' => route('products.index-f'),
@@ -535,7 +536,7 @@ class ProductController extends Controller
                 'seo_description' => 'View The Locads Cloud CMS License features, technical specifications, pricing, and software capabilities.',
                 'seo_keywords' => 'cloud CMS license, signage software license, The Locads CMS',
                 'description' => 'Full-featured cloud-based content management system for digital signage. Manage unlimited content, schedule playlists, monitor screen health, and access real-time analytics from anywhere.',
-                'image' => asset('icons/14pageimg.jpg'),
+                'image' => asset('icons/14pageimg.webp'),
                 'price' => '₹299/year',
                 'purchase_label' => 'Purchase Now',
                 'back_route' => route('products.index-g'),
@@ -573,7 +574,7 @@ class ProductController extends Controller
                 'seo_description' => 'View The Locads Pen Drive Software License details for offline digital signage playback and secure environments.',
                 'seo_keywords' => 'pen drive software license, offline signage software, The Locads',
                 'description' => 'Offline signage playback software for secure locations where cloud access is limited. Load content with USB, run scheduled media, and keep screens operational without internet dependency.',
-                'image' => asset('icons/softwareimage.jpg'),
+                'image' => asset('icons/softwareimage.webp'),
                 'price' => '₹899',
                 'purchase_label' => 'Purchase Now',
                 'back_route' => route('products.index-g'),

@@ -74,7 +74,7 @@
 
                     <!-- RIGHT IMAGE (matches 681px × 454px, radius 24px, left 503.5px) -->
                     <div class="w-full max-w-[681px] h-[320px] sm:h-[400px] lg:h-[454px] lg:w-[681px] lg:min-w-[681px] lg:max-w-[681px] lg:mt-[96px] rounded-[24px] overflow-hidden shadow-[0_28px_55px_rgba(15,23,42,0.20),0_0_60px_rgba(147,197,253,0.26),0_0_90px_rgba(216,180,254,0.18)]">
-                        <img src="{{ asset('icons/home1img.jpg') }}" class="w-full h-full object-cover" />
+                        <img src="{{ asset('icons/home1img.webp') }}" class="w-full h-full object-cover"  alt="Smart Digital Signage Solutions by TheLocads" loading="eager" fetchpriority="high" decoding="async" />
                     </div>
 
                 </div>
@@ -137,7 +137,7 @@
               flex items-center justify-center">
 
                                 <!-- Replace with your icon -->
-                                <span class="text-blue-600 text-[20px]"> <img src="{{ asset('icons/24.svg') }}"></span>
+                                <span class="text-blue-600 text-[20px]"> <img src="{{ asset('icons/24.svg') }}" alt="24/7 Digital Signage Support Icon" loading="lazy" decoding="async"></span>
 
                             </div>
 
@@ -169,7 +169,7 @@
 
                                 <!-- Replace with your icon -->
                                 <span class="text-blue-600 text-[20px]"> <img
-                                        src="{{ asset('icons/cloud.svg') }}"></span>
+                                        src="{{ asset('icons/cloud.svg') }}" alt="Cloud Digital Signage CMS Icon" loading="lazy" decoding="async"></span>
 
                             </div>
 
@@ -201,7 +201,7 @@
 
                                 <!-- Replace with your icon -->
                                 <span class="text-blue-600 text-[20px]"> <img
-                                        src="{{ asset('icons/real.svg') }}"></span>
+                                        src="{{ asset('icons/real.svg') }}" alt="Real-Time Digital Signage Updates Icon" loading="lazy" decoding="async"></span>
 
                             </div>
 
@@ -233,7 +233,7 @@
 
                                 <!-- Replace with your icon -->
                                 <span class="text-blue-600 text-[20px]"> <img
-                                        src="{{ asset('icons/analytics.svg') }}"></span>
+                                        src="{{ asset('icons/analytics.svg') }}" alt="Digital Signage Analytics Icon" loading="lazy" decoding="async"></span>
 
                             </div>
 
@@ -302,7 +302,7 @@
                     <!-- CARD 1 -->
                     <div class="w-full max-w-[576px] h-[320px] sm:h-[380px] lg:h-[432px] mx-auto rounded-[24px] overflow-hidden relative bg-[#F3F4F6]">
 
-                        <img src="{{ asset('icons/commercial1.jpg') }}" class="w-full h-full object-cover" />
+                        <img src="{{ asset('icons/commercial1.webp') }}" class="w-full h-full object-cover"  alt="Indoor Commercial Digital Display" loading="lazy" decoding="async" />
 
                         <!-- OVERLAY -->
                         <div class="absolute bottom-[24px] left-[24px] text-white">
@@ -326,7 +326,7 @@
                     <!-- CARD 2 -->
                     <div class="w-full max-w-[576px] h-[320px] sm:h-[380px] lg:h-[432px] mx-auto rounded-[24px] overflow-hidden relative bg-[#F3F4F6]">
 
-                        <img src="{{ asset('icons/commercial2.jpg') }}" class="w-full h-full object-cover" />
+                        <img src="{{ asset('icons/commercial2.webp') }}" class="w-full h-full object-cover"  alt="Outdoor Commercial Digital Display" loading="lazy" decoding="async" />
 
                         <!-- OVERLAY -->
                         <div class="absolute bottom-[24px] left-[24px] text-white">
@@ -381,7 +381,7 @@
 
                         <!-- IMAGE -->
                         <div class="w-full h-[192px]">
-                            <img src="{{ asset('icons/homeretailimg.svg') }}" class="w-full h-full object-cover" />
+                            <img src="{{ asset('icons/homeretailimg.svg') }}" class="w-full h-full object-cover"  alt="Retail Digital Signage Display" loading="lazy" decoding="async" />
                         </div>
 
                         <!-- CONTENT -->
@@ -401,7 +401,7 @@
                                 <div class="flex items-start gap-[8px]">
 
                                     <!-- ICON -->
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
 
                                     <!-- TEXT -->
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
@@ -411,14 +411,14 @@
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Promote offers instantly
                                     </p>
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Interactive wayfinding
                                     </p>
@@ -434,7 +434,7 @@
                                 </span>
 
                                 <!-- ARROW -->
-                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]" />
+                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]"  alt="" loading="lazy" decoding="async" />
 
                             </a>
 
@@ -446,7 +446,7 @@
                     <div class="w-full max-w-[378.66px] h-[438px] mx-auto bg-white rounded-[16px] border border-[#E5E7EB] overflow-hidden">
 
                         <div class="w-full h-[192px]">
-                            <img src="{{ asset('icons/healthcare.jpg') }}" class="w-full h-full object-cover" />
+                            <img src="{{ asset('icons/healthcare.webp') }}" class="w-full h-full object-cover"  alt="Healthcare Digital Signage Display" loading="lazy" decoding="async" />
                         </div>
 
                         <div class="w-full h-[246px] pt-[32px] px-[32px] pb-[24px] flex flex-col">
@@ -458,21 +458,21 @@
                             <div class="mt-[24px] flex flex-col gap-[12px]">
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Patient check-in kiosks
                                     </p>
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Queue management
                                     </p>
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Emergency broadcasts
                                     </p>
@@ -484,7 +484,7 @@
                                 <span class="text-[16px] font-medium text-[#101828]">
                                     Learn more
                                 </span>
-                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]" />
+                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]"  alt="" loading="lazy" decoding="async" />
                             </a>
 
                         </div>
@@ -495,7 +495,7 @@
                     <div class="w-full max-w-[378.66px] h-[438px] mx-auto bg-white rounded-[16px] border border-[#E5E7EB] overflow-hidden">
 
                         <div class="w-full h-[192px]">
-                            <img src="{{ asset('icons/corporate.jpg') }}" class="w-full h-full object-cover" />
+                            <img src="{{ asset('icons/corporate.webp') }}" class="w-full h-full object-cover"  alt="Corporate Digital Signage Display" loading="lazy" decoding="async" />
                         </div>
 
                         <div class="w-full h-[246px] pt-[32px] px-[32px] pb-[24px] flex flex-col">
@@ -507,21 +507,21 @@
                             <div class="mt-[24px] flex flex-col gap-[12px]">
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Internal communications
                                     </p>
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Meeting room booking
                                     </p>
                                 </div>
 
                                 <div class="flex items-start gap-[8px]">
-                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]" />
+                                    <img src="{{ asset('icons/commonicon.svg') }}" class="w-[16px] h-[16px] mt-[2px]"  alt="" loading="lazy" decoding="async" />
                                     <p class="text-[14px] leading-[20px] text-[#4A5565]">
                                         Data dashboards
                                     </p>
@@ -533,7 +533,7 @@
                                 <span class="text-[16px] font-medium text-[#101828]">
                                     Learn more
                                 </span>
-                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]" />
+                                <img src="{{ asset('icons/arrow.svg') }}" class="w-[16px] h-[16px] mt-[4px]"  alt="" loading="lazy" decoding="async" />
                             </a>
 
                         </div>
@@ -591,7 +591,7 @@
                             <div class="flex gap-[16px]">
                                 <div class="w-[40px] h-[40px] rounded-full border border-[#2B7FFF4D] 
                         bg-[#155DFC33] flex items-center justify-center mt-[4px]">
-                                     <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]" />
+                                     <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]"  alt="" loading="lazy" decoding="async" />
                                 </div>
 
                                 <div class="w-full max-w-[504px] flex flex-col gap-[4px]">
@@ -609,7 +609,7 @@
                             <div class="flex gap-[16px]">
                                 <div class="w-[40px] h-[40px] rounded-full border border-[#2B7FFF4D] 
                         bg-[#155DFC33] flex items-center justify-center mt-[4px]">
-                                     <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]" />
+                                     <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]"  alt="" loading="lazy" decoding="async" />
                                 </div>
 
                                 <div class="w-full max-w-[504px] flex flex-col gap-[4px]">
@@ -626,7 +626,7 @@
                             <div class="flex gap-[16px]">
                                 <div class="w-[40px] h-[40px] rounded-full border border-[#2B7FFF4D] 
                         bg-[#155DFC33] flex items-center justify-center mt-[4px]">
-                                    <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]" />
+                                    <img src="{{ asset('icons/ourservicecommonicon.svg') }}" class="w-[20px] h-[20px]"  alt="" loading="lazy" decoding="async" />
                                 </div>
 
                                 <div class="w-full max-w-[504px] flex flex-col gap-[4px]">
@@ -901,7 +901,7 @@
 
                 <!-- BACKGROUND IMAGE -->
                 <img src="https://images.unsplash.com/photo-1581091870622-1e7e2f7f6b9f"
-                    class="w-full h-full object-cover" onerror="this.remove()" />
+                    class="w-full h-full object-cover" onerror="this.remove()"  alt="Professional Digital Signage Installation" loading="lazy" decoding="async" />
 
                 <!-- DARK OVERLAY -->
                 <div class="absolute inset-0 bg-gradient-to-r from-[#0B1B2B]/80 to-transparent"></div>
@@ -1000,7 +1000,7 @@
 
           <!-- ICON -->
           <div class="w-[48px] h-[48px] min-w-[48px] shrink-0 rounded-full border border-[#2B7FFF]/30 bg-[#155DFC]/20 flex items-center justify-center">
-                <img src="{{ asset('icons/dedicatedicon.svg') }}" class="w-[24px] h-[24px]">
+                <img src="{{ asset('icons/dedicatedicon.svg') }}" class="w-[24px] h-[24px]" alt="Dedicated Support Icon" loading="lazy" decoding="async">
           </div>
 
           <!-- TEXT -->
@@ -1025,7 +1025,7 @@
         <div class="flex gap-[16px] items-start">
 
           <div class="w-[48px] h-[48px] min-w-[48px] shrink-0 rounded-full border border-[#2B7FFF]/30 bg-[#155DFC]/20 flex items-center justify-center">
-                    <img src="{{ asset('icons/infiniteicon.svg') }}" class="w-[24px] h-[24px]">
+                    <img src="{{ asset('icons/infiniteicon.svg') }}" class="w-[24px] h-[24px]" alt="Scalable Digital Signage Icon" loading="lazy" decoding="async">
           </div>
 
           <div class="flex flex-col">
@@ -1049,7 +1049,7 @@
         <div class="flex gap-[16px] items-start">
 
           <div class="w-[48px] h-[48px] min-w-[48px] shrink-0 rounded-full border border-[#2B7FFF]/30 bg-[#155DFC]/20 flex items-center justify-center">
-                   <img src="{{ asset('icons/enterpriseicon.svg') }}" class="w-[24px] h-[24px]">
+                   <img src="{{ asset('icons/enterpriseicon.svg') }}" class="w-[24px] h-[24px]" alt="Enterprise Security Icon" loading="lazy" decoding="async">
           </div>
 
           <div class="flex flex-col">
@@ -1075,9 +1075,9 @@
     <!-- RIGHT IMAGE -->
     <div class="w-full max-w-[560px] h-[360px] sm:h-[520px] lg:h-[700px] mx-auto rounded-[24px] overflow-hidden">
       <img 
-        src="{{ asset('icons/thelocads.jpg') }}"
+        src="{{ asset('icons/thelocads.webp') }}"
         class="w-full h-full object-cover"
-      />
+       alt="TheLocads Digital Signage Display" loading="lazy" decoding="async" />
     </div>
 
   </div>

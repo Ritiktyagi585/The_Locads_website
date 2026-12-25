@@ -16,9 +16,9 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::controller(PageController::class)->group(function () {
-    Route::redirect('/', '/home-digital-signage-company');
-    Route::get('home-digital-signage-company', 'home')->name('home');
-    Route::redirect('/home', '/home-digital-signage-company');
+
+    Route::get('/', 'home')->name('home');
+    Route::redirect('/home', '/');
 
     Route::get('/about-digital-signage-company', 'about')->name('about');
     Route::redirect('/about', '/about-digital-signage-company');
@@ -26,11 +26,30 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/digital-signage-services', 'services')->name('services');
     Route::redirect('/services', '/digital-signage-services');
 
+   // =========================================================================
+// DIGITAL SIGNAGE INDUSTRY VERTICALS
+// =========================================================================
+
+// Main Industries Hub Directory Page
+// Main Industries Hub Directory Page
     Route::get('/digital-signage-solutions-for-industries', 'industries')->name('industries');
-    Route::redirect('/industries', '/digital-signage-solutions-for-industries');
+    Route::redirect('/industries', '/digital-signage-solutions-for-industries', 301);
+
+    // 1. Retail & Shopping Malls
+    Route::get('/digital-signage-solutions-for-retail-and-malls', 'retailAndMalls')->name('industries.retail');
+    Route::redirect('/retail-signage', '/digital-signage-solutions-for-retail-and-malls', 301);
+
+    // 2. Healthcare & Hospitals
+    Route::get('/digital-signage-solutions-for-healthcare', 'healthcare')->name('industries.healthcare');
+    Route::redirect('/healthcare-signage', '/digital-signage-solutions-for-healthcare', 301);
+
+    // 3. Corporate Offices & Enterprise
+    Route::get('/digital-signage-solutions-for-corporate-offices', 'corporate')->name('industries.corporate');
+    Route::redirect('/corporate-signage', '/digital-signage-solutions-for-corporate-offices', 301);
 
     Route::get('/digital-signage-franchise', 'signage')->name('signage');
     Route::redirect('/signage', '/digital-signage-franchise');
+    Route::get('/digital-signage-reseller', 'reseller')->name('reseller');
 
     Route::get('/digital-signage-contact', 'contact')->name('contact');
     Route::redirect('/contact', '/digital-signage-contact');
@@ -46,6 +65,14 @@ Route::controller(PageController::class)->group(function () {
     Route::get('/privacy-policy', 'privacyPolicy')->name('privacy.policy');
     Route::get('/terms-of-service', 'termsOfService')->name('terms.service');
 });
+
+// Module routes are kept in their own files for easier navigation.
+require __DIR__.'/modules/lead.php';
+require __DIR__.'/modules/inventory.php';
+require __DIR__.'/modules/sales.php';
+require __DIR__.'/modules/rental.php';
+require __DIR__.'/modules/outreach.php';
+
 Route::get('/dashboard/enquiries', [EnquiryController::class, 'index'])
     ->middleware('auth')
     ->name('enquiries.index');
@@ -58,7 +85,9 @@ Route::put('/dashboard/licence/{enquiry}', [EnquiryController::class, 'updateLic
 Route::put('/dashboard/enquiries/{enquiry}', [EnquiryController::class, 'update'])
     ->middleware('auth')
     ->name('enquiries.update');
-Route::post('/enquiries', [EnquiryController::class, 'store'])->name('enquiries.store');
+Route::post('/enquiries', [EnquiryController::class, 'store'])
+    ->middleware('throttle:12,1')
+    ->name('enquiries.store');
 Route::post('/lead-capture', [EnquiryController::class, 'storeLeadCapture'])->name('lead.capture.store');
 Route::post('/licence', [LicenseController::class, 'store'])->name('licence.store');
 

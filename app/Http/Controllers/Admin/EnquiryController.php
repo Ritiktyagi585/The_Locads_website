@@ -5,22 +5,70 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Enquiry\StoreEnquiryRequest;
 use App\Models\Enquiry;
+use App\Support\EnquiryCaptcha;
+use App\Support\EnquirySpreadsheet;
+use Dompdf\Dompdf;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
 class EnquiryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View|Response
     {
-        $enquiries = Enquiry::query()
+        $format = $request->query('export');
+        $query = Enquiry::query()
             ->where('source_page', '!=', 'Software License Form')
-            ->latest()
-            ->get()
+            ->latest();
+
+        if ($format === 'pdf' && $request->filled('enquiry')) {
+            $data = $request->validate(['enquiry' => ['required', 'integer', 'min:1']]);
+            $enquiry = $query->findOrFail($data['enquiry']);
+
+            return $this->enquiriesPdf(collect([$enquiry]), $enquiry);
+        }
+
+        $records = $query->get();
+        if (in_array($format, ['pdf', 'xlsx'], true)) {
+            $data = $request->validate([
+                'q' => ['nullable', 'string', 'max:255'],
+                'type' => ['nullable', 'string', 'max:20'],
+                'source' => ['nullable', 'string', 'max:50'],
+            ]);
+            $search = Str::lower(trim($data['q'] ?? ''));
+            $type = $data['type'] ?? '';
+            $source = Str::lower($data['source'] ?? '');
+            $filtered = $records->filter(function (Enquiry $enquiry) use ($search, $type, $source) {
+                $text = Str::lower(implode(' ', [
+                    trim($enquiry->first_name . ' ' . $enquiry->last_name),
+                    $enquiry->email, $enquiry->company_name, $enquiry->source_page,
+                ]));
+
+                return ($search === '' || str_contains($text, $search))
+                    && ($type === '' || $enquiry->enquiry_type === $type)
+                    && ($source === '' || Str::lower($enquiry->source_page) === $source);
+            });
+
+            if ($format === 'xlsx') {
+                abort_unless(extension_loaded('zip') && extension_loaded('xmlwriter'), 503, 'Excel export requires PHP zip and xmlwriter.');
+                return response(EnquirySpreadsheet::make($filtered), 200, [
+                    'Content-Type' => 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
+                    'Content-Disposition' => 'attachment; filename="enquiries-' . now()->toDateString() . '.xlsx"',
+                    'Cache-Control' => 'private, no-store',
+                ]);
+            }
+
+            return $this->enquiriesPdf($filtered);
+        }
+
+        $enquiries = $records
             ->map(fn (Enquiry $enquiry) => [
                 'id' => $enquiry->id,
                 'first_name' => $enquiry->first_name,
@@ -55,6 +103,29 @@ class EnquiryController extends Controller
             'enquiries' => $enquiries,
             'stats' => $stats,
             'sources' => $sources,
+        ]);
+    }
+
+    private function enquiriesPdf(Collection $records, ?Enquiry $enquiry = null): Response
+    {
+        $pdf = new Dompdf([
+            'isRemoteEnabled' => false,
+            'isPhpEnabled' => false,
+            'isJavascriptEnabled' => false,
+            'defaultFont' => 'DejaVu Sans',
+        ]);
+        $pdf->setPaper('a4', $enquiry ? 'portrait' : 'landscape');
+        $pdf->loadHtml(view('admin.enquiries.pdf', [
+            'records' => $records,
+            'enquiry' => $enquiry,
+        ])->render(), 'UTF-8');
+        $pdf->render();
+        $filename = $enquiry ? "enquiry-{$enquiry->id}.pdf" : 'enquiries-' . now()->toDateString() . '.pdf';
+
+        return response($pdf->output(), 200, [
+            'Content-Type' => 'application/pdf',
+            'Content-Disposition' => 'attachment; filename="' . $filename . '"',
+            'Cache-Control' => 'private, no-store',
         ]);
     }
 
@@ -93,6 +164,21 @@ class EnquiryController extends Controller
     public function store(StoreEnquiryRequest $request): RedirectResponse
     {
         $data = $request->validated();
+        $licenceProduct = $data['licence_product'] ?? null;
+        unset($data['licence_product']);
+
+        if (isset($data['partnership_model'])) {
+            $model = config('partnership.models')[$data['partnership_model']];
+            $data['enquiry_type'] = $model['type'];
+            $data['source_page'] = ucfirst($model['type']).' Program';
+            $data['product_category'] = ucfirst($model['type']);
+            $data['product_name'] = $model['name'];
+            unset($data['partnership_model']);
+        } elseif ($licenceProduct !== null) {
+            $data['source_page'] = 'Software License Form';
+            $data['product_category'] = 'Software';
+            $data['product_name'] = StoreEnquiryRequest::LICENCE_PRODUCTS[$licenceProduct];
+        }
         if (isset($data['enquiry_type'])) {
             $enquiryType = $data['enquiry_type'];
             unset($data['enquiry_type']);
@@ -113,7 +199,8 @@ class EnquiryController extends Controller
 
     public function storeLeadCapture(Request $request): RedirectResponse
     {
-        $data = $request->validateWithBag('leadCapture', [
+        $errorBag = $request->filled('product_slug') ? 'softwareLeadCapture' : 'leadCapture';
+        $data = $request->validateWithBag($errorBag, [
             'name' => ['required', 'string', 'max:150'],
             'mobile' => ['required', 'string', 'max:20'],
             'email' => ['nullable', 'email', 'max:255'],
@@ -123,6 +210,12 @@ class EnquiryController extends Controller
             'redirect_to' => ['nullable', 'url', 'max:2000'],
             'response_type' => ['nullable', 'in:message,redirect'],
         ]);
+
+        if (!EnquiryCaptcha::verify($request)) {
+            throw ValidationException::withMessages([
+                'g-recaptcha-response' => 'Please complete the reCAPTCHA checkbox and try again.',
+            ])->errorBag($errorBag);
+        }
 
         $nameParts = preg_split('/\s+/', trim($data['name'])) ?: [];
         $firstName = array_shift($nameParts) ?: $data['name'];
@@ -165,7 +258,7 @@ class EnquiryController extends Controller
             'company_name' => ['nullable', 'string', 'max:255'],
             'feedback_remark' => ['nullable', 'string', 'max:2000'],
             'source_page' => ['required', 'string', 'max:50'],
-            'enquiry_type' => ['required', Rule::in(['product', 'franchise', 'demo', 'sell', 'rent', 'ticket'])],
+            'enquiry_type' => ['required', Rule::in(['product', 'retail', 'franchise', 'reseller', 'demo', 'sell', 'rent', 'ticket'])],
         ]);
 
         $enquiry->update($data);

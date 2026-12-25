@@ -36,7 +36,7 @@ class ProductCatalog
                 $updates['slug'] = $productAttributes['slug'];
             }
 
-            if (in_array($existingProduct->image_path, [null, '', 'icons/ledimage.jpg'], true)) {
+            if (in_array($existingProduct->image_path, [null, '', 'icons/ledimage.webp'], true)) {
                 $updates['image_path'] = $productAttributes['image_path'];
             }
 
@@ -59,6 +59,7 @@ class ProductCatalog
     public function all(): Collection
     {
         return Product::query()
+            ->where('type', '!=', 'dropdown_only')
             ->orderByDesc('created_at')
             ->get()
             ->map(fn (Product $product) => $this->serializeProduct($product));
@@ -479,7 +480,7 @@ class ProductCatalog
                     'Operation Rating: 24/7 commercial operation',
                     'Orientation: Portrait and landscape',
                 ],
-                'image_path' => 'icons/commercial1.jpg',
+                'image_path' => 'icons/commercial1.webp',
             ],
             [
                 'type' => 'product',
@@ -509,7 +510,7 @@ class ProductCatalog
                     'Thermal Control: Built-in thermal management',
                     'Orientation: Portrait and landscape',
                 ],
-                'image_path' => 'icons/outdoorimage.jpg',
+                'image_path' => 'icons/outdoorimage.webp',
             ],
             [
                 'type' => 'product',
@@ -539,7 +540,7 @@ class ProductCatalog
                     'Connectivity: Ethernet, Wi-Fi, and optional 5G',
                     'Playback: CMS-compatible signage playback',
                 ],
-                'image_path' => 'icons/mediaimage.jpg',
+                'image_path' => 'icons/mediaimage.webp',
             ],
             [
                 'type' => 'product',
@@ -569,7 +570,7 @@ class ProductCatalog
                     'Users: Multi-user access',
                     'Support: Email support included',
                 ],
-                'image_path' => 'icons/softwareimage.jpg',
+                'image_path' => 'icons/softwareimage.webp',
             ],
             [
                 'type' => 'product',
@@ -599,7 +600,7 @@ class ProductCatalog
                     'Deployment: Standalone signage screens',
                     'Support: Setup support included',
                 ],
-                'image_path' => 'icons/softwareimage.jpg',
+                'image_path' => 'icons/softwareimage.webp',
             ],
         ], $this->defaultRentalProducts());
     }
@@ -635,7 +636,7 @@ class ProductCatalog
                     'Operating System: Android signage OS',
                     'Orientation: Portrait and landscape',
                 ],
-                'image_path' => 'icons/commercial2.jpg',
+                'image_path' => 'icons/commercial2.webp',
             ],
             [
                 'type' => 'rent',
@@ -665,7 +666,7 @@ class ProductCatalog
                     'Deployment: Temporary storefront and event signage',
                     'Orientation: Portrait and landscape',
                 ],
-                'image_path' => 'icons/outdoorimage.jpg',
+                'image_path' => 'icons/outdoorimage.webp',
             ],
             [
                 'type' => 'rent',
@@ -695,7 +696,7 @@ class ProductCatalog
                     'Deployment: Temporary screen playback support',
                     'Playback: CMS-compatible media playback',
                 ],
-                'image_path' => 'icons/mediaimage.jpg',
+                'image_path' => 'icons/mediaimage.webp',
             ],
         ];
     }

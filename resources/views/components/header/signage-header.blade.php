@@ -19,9 +19,9 @@
     $productActivePages = [4, 5, 9, 10, 11, 12, 13, 14, 15, 20];
     $partnershipDropdownLinks = [
         ['page' => 7, 'route' => 'signage', 'label' => 'Franchise'],
-        ['page' => null, 'route' => null, 'label' => 'Reseller'],
+        ['page' => 21, 'route' => 'reseller', 'label' => 'Reseller'],
     ];
-    $partnershipActivePages = [7];
+    $partnershipActivePages = [7, 21];
 @endphp
 
 <style>
@@ -45,7 +45,7 @@
     <div
         class="mx-auto flex w-full max-w-[1400px] items-center justify-between gap-x-4 px-0 xl:grid xl:min-h-[96px] xl:grid-cols-[180px_minmax(0,1fr)_270px] xl:gap-x-4 xl:px-[20px] 2xl:grid-cols-[190px_minmax(0,1fr)_320px] 2xl:gap-x-6 2xl:px-[28px]">
         <a href="{{ route('home') }}" class="site-logo-link flex h-[58px] w-[152px] shrink-0 items-center sm:h-[66px] sm:w-[173px] lg:justify-self-start" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
-            <img src="{{ asset('icons/thelocadslogo3.jpg') }}" alt="Logo" class="pointer-events-none h-full w-full object-contain" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
+            <img src="{{ asset('icons/thelocadslogo3.webp') }}" alt="Logo" class="pointer-events-none h-full w-full object-contain" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;" loading="eager" fetchpriority="high" decoding="async">
         </a>
 
         <div
@@ -61,7 +61,7 @@
                                 Products
                             </a>
 
-                            <div class="invisible absolute left-1/2 top-full z-50 mt-2 w-72 -translate-x-1/2 rounded-2xl border border-[#E5E7EB] bg-white p-2 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                            <div class="pointer-events-none invisible absolute left-1/2 top-full z-50 w-72 -translate-x-1/2 rounded-2xl border border-[#E5E7EB] bg-white p-2 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-opacity duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
                                 @foreach ($productDropdownLinks as $productLink)
                                     <a
                                         href="{{ route($productLink['route']) }}"
@@ -75,11 +75,12 @@
                         <div class="relative group h-[20px] flex items-center justify-center">
                             <button
                                 type="button"
-                                class="flex items-center text-[14px] font-medium leading-[20px] tracking-[0px] {{ in_array($currentPage, $partnershipActivePages, true) ? 'text-[#1447E6]' : 'text-[#364153]' }}">
+                                aria-haspopup="true"
+                                class="flex cursor-pointer items-center text-[14px] font-medium leading-[20px] tracking-[0px] {{ in_array($currentPage, $partnershipActivePages, true) ? 'text-[#1447E6]' : 'text-[#364153]' }}">
                                 Partnership
                             </button>
 
-                            <div class="invisible absolute left-1/2 top-full z-50 mt-2 w-40 -translate-x-1/2 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-all duration-200 group-hover:visible group-hover:opacity-100">
+                            <div class="pointer-events-none invisible absolute left-1/2 top-full z-50 w-40 -translate-x-1/2 rounded-2xl border border-[#E5E7EB] bg-white p-1.5 opacity-0 shadow-[0_20px_45px_rgba(15,23,42,0.12)] transition-opacity duration-200 group-hover:pointer-events-auto group-hover:visible group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:visible group-focus-within:opacity-100">
                                 @foreach ($partnershipDropdownLinks as $partnershipLink)
                                     @if ($partnershipLink['route'])
                                         <a

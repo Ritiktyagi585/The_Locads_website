@@ -1,31 +1,19 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+@extends('layouts.admin')
+
+@section('seo')
   @include('components.seo.seo-meta', [
       'title' => 'Licence Leads | The Locads CRM',
       'description' => 'Internal The Locads licence enquiry management page.',
       'keywords' => 'licence leads, software licence enquiries, The Locads CRM',
       'robots' => 'noindex,nofollow'
   ])
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: { brand: { DEFAULT: '#f24848', soft: '#fef2f2' } },
-          boxShadow: { soft: '0 1px 4px rgba(15, 23, 42, 0.06)' },
-          fontFamily: { sans: ['Inter', 'sans-serif'] }
-        }
-      }
-    };
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+@endsection
+
   @php
     $sidebarActiveClass = 'bg-brand text-white transition hover:bg-red-500';
     $sidebarInactiveClass = 'text-[#4A5565] transition hover:bg-slate-50 hover:text-[#101828]';
   @endphp
+@section('styles')
   <style>
     .modal-overlay { backdrop-filter: blur(4px); }
     .admin-logo,
@@ -40,70 +28,12 @@
       transition: none !important;
     }
   </style>
-</head>
-<body class="bg-[#F9FAFB] font-sans text-[#364153]">
-<div class="flex h-screen overflow-hidden bg-[#F9FAFB]">
-  <aside class="hidden w-[234px] shrink-0 flex-col overflow-y-auto border-r border-slate-200 bg-white md:flex">
-    <div class="border-b border-slate-100 px-4 pb-4 pt-5">
-      <div class="admin-logo flex h-[66px] items-center justify-center" style="transform:none!important;transition:none!important;animation:none!important;">
-        <img src="{{ asset('icons/thelocadslogo3.jpg') }}" alt="TheLocads Logo" class="pointer-events-none h-full w-full max-w-[173px] object-contain" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
-      </div>
-    </div>
+@endsection
 
-    <nav class="mt-2 flex flex-1 flex-col gap-0.5 px-2.5 py-2.5">
-      <a href="{{ route('dashboard') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarInactiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="3" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="3" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/><rect x="14" y="14" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="2"/></svg>
-        Dashboard
-      </a>
-      <a href="{{ route('enquiries.index') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarInactiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Enquiry
-      </a>
-      <a href="{{ route('enquiries.index', ['type' => 'ticket']) }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarInactiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M15 5v2m0 4v2m0 4v2M5 5a2 2 0 00-2 2v3a2 2 0 110 4v3a2 2 0 002 2h14a2 2 0 002-2v-3a2 2 0 110-4V7a2 2 0 00-2-2H5z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Ticket Enquiry
-      </a>
-      <a href="{{ route('licence.index') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarActiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-        Licence
-      </a>
-      <a href="{{ route('products.create') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarInactiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M20 7l-8-4-8 4m16 0v10l-8 4m-8-4V7m16 3l-8 4M4 10l8 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Products
-      </a>
-      <a href="{{ route('products.rentals') }}" class="flex items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium {{ $sidebarInactiveClass }}">
-        <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="7" cy="7" r="2" fill="currentColor"/><circle cx="7" cy="17" r="2" fill="currentColor"/></svg>
-        Rental Products
-      </a>
-      <div class="mx-1 mt-2 h-px bg-slate-100"></div>
-      <form method="POST" action="{{ route('logout') }}">
-        @csrf
-        <button type="submit" class="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-[13.5px] font-medium text-red-500 transition hover:bg-red-50 hover:text-red-600">
-          <svg class="h-[17px] w-[17px] shrink-0" viewBox="0 0 24 24" fill="none"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          Logout
-        </button>
-      </form>
-    </nav>
-  </aside>
-
-  <div class="flex min-w-0 flex-1 flex-col overflow-hidden">
-    <header class="flex h-16 shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 sm:px-6">
-      <div class="flex flex-1 items-center pr-4 max-w-[820px]">
-        <div class="relative w-full">
-          <svg class="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" fill="none" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8" stroke="currentColor" stroke-width="2"/><path d="M21 21l-4.35-4.35" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-          <input id="licenceSearch" oninput="filterLicenceRows()" class="w-full rounded-2xl border border-slate-200 bg-slate-50 py-3 pl-11 pr-4 text-sm text-[#4A5565] outline-none transition focus:border-brand focus:bg-white" placeholder="Search licence leads, email, phone, location or product..."/>
-        </div>
-      </div>
-      <div class="flex items-center gap-2">
-        <span class="hidden text-sm font-medium text-gray-700 sm:inline">{{ auth()->user()->name }}</span>
-        <div class="flex h-9 w-9 items-center justify-center rounded-full bg-brand text-[12px] font-semibold text-white">
-          {{ strtoupper(substr(auth()->user()->name, 0, 2)) }}
-        </div>
-      </div>
-    </header>
-    @include('components.navbar.admin-mobile-navbar')
-
-    <main class="flex-1 overflow-y-auto bg-[#F9FAFB] p-4 sm:p-6">
+@section('content')
+<div class="flex h-full overflow-hidden bg-[#F9FAFB]">
+<div class="flex min-w-0 flex-1 flex-col overflow-hidden">
+<main class="flex-1 overflow-y-auto bg-[#F9FAFB] p-4 sm:p-6">
       <div class="mb-6 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
         <div>
           <h1 class="text-[21px] font-medium tracking-[-0.02em] text-[#101828]">Licence</h1>
@@ -384,5 +314,4 @@
     }
   });
 </script>
-</body>
-</html>
+@endsection

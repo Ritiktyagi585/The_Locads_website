@@ -4,14 +4,11 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script src="https://cdn.tailwindcss.com"></script>
+    @yield('preload')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
     <style>
         .page-sections > section {
             padding-bottom: 3rem;
-        }
-
-        .page-sections > section + section {
-            margin-top: 0;
         }
 
         .page-sections > div.border-b {
@@ -37,9 +34,6 @@
                 padding-bottom: 4rem;
             }
 
-            .page-sections > section + section {
-                margin-top: 0;
-            }
         }
 
         @media (max-width: 767px) {
@@ -180,21 +174,55 @@
             }
         }
     </style>
-    @include('components.seo.seo-meta', [
-        'title' => 'Digital Signage Displays & Smart Display Solutions | TheLocads',
-        'description' => 'TheLocads provides smart digital signage displays, commercial screens, cloud-based CMS, indoor & outdoor signage solutions for businesses, retail stores, healthcare, and corporate spaces.',
-        'keywords' => 'digital signage displays, smart display solutions, commercial digital signage, signage CMS, indoor LED displays, cloud signage software, TheLocads'
-    ])
+    @yield('styles')
+    @hasSection('seo')
+        @yield('seo')
+    @else
+        @include('components.seo.seo-meta', [
+            'title' => 'Digital Signage Displays & Smart Display Solutions | TheLocads',
+            'description' => 'TheLocads provides smart digital signage displays, commercial screens, cloud-based CMS, indoor & outdoor signage solutions for businesses, retail stores, healthcare, and corporate spaces.',
+            'keywords' => 'digital signage displays, smart display solutions, commercial digital signage, signage CMS, indoor LED displays, cloud signage software, TheLocads'
+        ])
+    @endif
+
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '888836803916594');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=888836803916594&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9QJF8YG3HY"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9QJF8YG3HY');
+</script>
+
 </head>
 
-<body class="bg-white flex justify-center overflow-x-hidden">
+<body class="{{ $bodyClass ?? 'bg-white flex justify-center overflow-x-hidden' }}">
 
     <!-- 🔷 TOP LEVEL CONTAINER -->
     <div class="page-sections w-full max-w-[1387px]">
 
         <!-- ================= HEADER ================= -->
         <!-- 🔷 HEADER -->
-        @include('components.header.signage-header', ['currentPage' => 1])
+        @include('components.header.signage-header', ['currentPage' => $currentPage ?? 1])
 
         <!-- ================= HERO SECTION ================= -->
 
@@ -203,31 +231,34 @@
 <!-- ******** -->
 @php
     $marginTop = $marginTop ?? 'mt-[92px]';
+    $footerGridClass = $footerGridClass ?? 'grid w-full grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.15fr_1fr_1fr_1fr] xl:gap-10';
+    $brandDescriptionClass = $brandDescriptionClass ?? 'w-full max-w-[420px] text-[14px] leading-[22.75px] text-[#4A5565]';
 @endphp
 
 <div
     class="relative left-1/2 w-screen -translate-x-1/2 {{ $marginTop }} bg-[#F9FAFB] flex justify-center">
 
     <div class="w-full max-w-[1440px] px-4 sm:px-6 lg:px-[56px] py-10 sm:py-14 lg:py-[64px] flex flex-col">
-        <div
-            class="grid w-full grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.15fr_1fr_1fr_1fr] xl:gap-10">
+        <div class="{{ $footerGridClass }}">
 
             <div class="flex w-full min-w-0 flex-col gap-[24px]">
                 <a href="{{ route('home') }}" class="site-logo-link flex h-[72px] w-[189px] items-center" aria-label="Go to home" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
-                    <img src="{{ asset('icons/locadsicon.jpeg') }}" alt="Logo" class="pointer-events-none h-full w-full object-contain" style="transform:none!important;transition:none!important;animation:none!important;margin-top:0!important;top:auto!important;bottom:auto!important;">
+                    <img src="{{ asset('icons/footerlogo1.webp') }}" alt="Logo" class="pointer-events-none h-full w-full object-contain" style="transform:none!important;transition:none!important;animation:none!important;filter:none!important;opacity:1!important;margin-top:0!important;top:auto!important;bottom:auto!important;" loading="lazy" decoding="async">
                 </a>
 
-                <p class="w-full max-w-[420px] text-[14px] leading-[22.75px] text-[#4A5565]">
+                <p class="{{ $brandDescriptionClass }}">
                     Transforming spaces with smart, cloud-powered<br class="hidden sm:block">
                     digital signage solutions for every industry.
                 </p>
             </div>
 
             <div class="flex w-full min-w-0 flex-col gap-[16px]">
-                <a href="{{ route('products.index-d') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Retail Displays</a>
-                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Hospitality Signage</a>
-                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Corporate Communications</a>
-                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Healthcare Boards</a>
+                <a href="{{ route('products.index-d') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Retail & Malls</a>
+                <a href="{{ route('industries.healthcare') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Healthcare</a>
+                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Restaurants & Hotel</a>
+                <a href="{{ route('industries.corporate') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Corporate Offices</a>
+                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Transit & Airports</a>
+                <a href="{{ route('industries') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Education</a>
             </div>
 
             <div class="flex w-full min-w-0 flex-col gap-[16px]">
@@ -236,7 +267,7 @@
                 <a href="{{ route('signage') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Franchise Program</a>
                 <a href="{{ route('blog.index') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Blog</a>
                 <a href="{{ route('faq') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">FAQ</a>
-                <a href="{{ route('contact.alt') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Contact</a>
+                <a href="{{ route('contact') }}" class="text-[14px] leading-[20px] text-[#4A5565] transition hover:text-[#E7000B]">Contact</a>
             </div>
 
             <div class="flex w-full min-w-0 flex-col gap-[16px]">
@@ -261,8 +292,8 @@
             </p>
 
             <div class="flex flex-wrap gap-[24px] text-[12px] text-[#6A7282]">
-                <a href="{{ route('faq') }}" class="transition hover:text-[#E7000B]">Privacy Policy</a>
-                <a href="{{ route('services') }}" class="transition hover:text-[#E7000B]">Terms of Service</a>
+                <a href="{{ route('privacy.policy') }}" class="transition hover:text-[#E7000B]">Privacy Policy</a>
+                <a href="{{ route('terms.service') }}" class="transition hover:text-[#E7000B]">Terms of Service</a>
             </div>
         </div>
     </div>
@@ -273,7 +304,7 @@
     aria-label="Chat on WhatsApp"
     target="_blank"
     rel="noopener noreferrer">
-    <img src="{{ asset('icons/logoicon.svg') }}" alt="Chat support" class="w-[24px] h-[24px]">
+    <img src="{{ asset('icons/logoicon.svg') }}" alt="Chat support" class="w-[24px] h-[24px]" loading="lazy" decoding="async">
 </a>
 
 @include('components.lead-capture-popup')

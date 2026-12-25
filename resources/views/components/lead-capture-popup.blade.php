@@ -7,7 +7,7 @@
     class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/50 px-4 py-6"
     data-force-open="{{ $leadPopupShouldOpen ? 'true' : 'false' }}"
 >
-    <div class="w-full max-w-[420px] rounded-[8px] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)]">
+    <div class="w-full max-w-[420px] rounded-[8px] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)]" style="max-height: calc(100dvh - 3rem); overflow-y: auto;">
         <div class="flex items-start justify-between gap-4 border-b border-[#E5E7EB] px-5 py-4">
             <div>
                 <h2 class="text-[18px] font-semibold leading-[26px] text-[#101828]">Get a Quick Callback</h2>
@@ -75,6 +75,7 @@
                 @enderror
             </div>
 
+            @include('components.enquiry-captcha', ['captchaErrorBag' => 'leadCapture'])
             <button type="submit" class="mt-1 h-11 rounded-[8px] bg-[#E7000B] text-[14px] font-semibold text-white transition hover:bg-[#155DFC]">
                 Submit
             </button>
@@ -96,6 +97,7 @@
         function openPopup() {
             popup.classList.remove('hidden');
             popup.classList.add('flex');
+            window.renderEnquiryRecaptchaWidgets?.(popup);
         }
 
         function closePopup() {

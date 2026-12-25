@@ -3,7 +3,7 @@
     $seoDescription = $description ?? 'The Locads provides digital signage products, software, support, and industry-ready display solutions for modern businesses.';
     $seoKeywords = $keywords ?? 'The Locads, digital signage, digital displays, signage software, signage hardware, smart displays, commercial displays';
     $seoRobots = $robots ?? 'index,follow';
-    $seoImage = $image ?? asset('icons/locadsicon.jpeg');
+    $seoImage = $image ?? asset('icons/locadsicon.webp');
     $seoType = $type ?? 'website';
     $pageTransition = $pageTransition ?? ! request()->routeIs('dashboard', 'enquiries.*', 'products.create', 'products.rentals');
 @endphp

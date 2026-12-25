@@ -1,15 +1,14 @@
-﻿@php
-    $marginTop = $marginTop ?? 'mt-[92px]';
+@php
     $brandDescriptionClass = $brandDescriptionClass ?? 'w-full max-w-[420px] text-[14px] leading-[22.75px] text-[#4A5565]';
-    $footerGridClass = $footerGridClass ?? 'grid w-full grid-cols-1 gap-8 md:grid-cols-2 xl:grid-cols-[1.15fr_1fr_1fr_1fr] xl:gap-10';
+    $footerGridClass = $footerGridClass ?? 'grid w-full grid-cols-1 gap-8 md:grid-cols-2  px=30 xl:grid-cols-[1.15fr_1fr_1fr_1fr] xl:gap-10';
     $chatButtonClass = $chatButtonClass ?? 'fixed right-4 bottom-4 z-50 w-[48px] h-[48px] rounded-full bg-[#E7000B] flex items-center justify-center shadow-[0_0_20px_rgba(37,99,235,0.6)]';
     $chatIconClass = $chatIconClass ?? 'w-[21px] h-[21px]';
 @endphp
 
 <div
-    class="relative left-1/2 w-screen -translate-x-1/2 {{ $marginTop }} bg-[#F9FAFB] flex justify-center">
+    class="relative left-1/2 w-screen -translate-x-1/2  bg-[#F9FAFB] flex justify-center p-20">
 
-    <div class="w-full max-w-[1440px] px-4 sm:px-6 lg:px-[56px] py-10 sm:py-14 lg:py-[64px] flex flex-col">
+   <div class="w-full px-20 sm:px-6 lg:px-[56px]   sm:pb-14 lg:pb-[64px] flex flex-col">
         <div
             class="{{ $footerGridClass }}">
 
@@ -58,7 +57,7 @@
         </div>
 
         <div
-            class="w-full min-h-[49px] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 pt-[24px] sm:pt-[32px] mt-[24px]">
+            class="w-full min-h-[49px] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 ">
             <p class="text-[12px] leading-[16px] text-[#6A7282]">
                 &copy; 2026 TheLocads Solutions. All rights reserved.
             </p>

@@ -12,7 +12,7 @@ class AuthController extends Controller
 {
     public function showLogin()
     {
-        return view('pages.auth.login');
+        return view('user.auth.login');
     }
 
     public function login(Request $request)

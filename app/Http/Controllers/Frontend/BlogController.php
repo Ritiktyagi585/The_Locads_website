@@ -13,7 +13,7 @@ class BlogController extends Controller
             'excerpt' => 'Discover the latest trends shaping the future of digital signage, from AI-powered content to interactive displays.',
             'author' => 'Priya Sharma',
             'date' => 'April 15, 2026',
-            'image' => 'icons/signage16img.jpg',
+            'image' => 'icons/signage16img.webp',
             'author_initial' => 'P',
             'intro' => 'Digital signage is moving beyond simple screen networks. Businesses now expect smarter content, stronger analytics, faster updates, and display experiences that adapt to real customer behavior.',
             'sections' => [
@@ -32,7 +32,7 @@ class BlogController extends Controller
             'excerpt' => 'A comprehensive guide to selecting the perfect digital signage solution for your retail environment.',
             'author' => 'Rohan Mehta',
             'date' => 'April 10, 2026',
-            'image' => 'icons/page17img.jpg',
+            'image' => 'icons/page17img.webp',
             'author_initial' => 'R',
             'intro' => 'Selecting the right digital signage solution for your retail business requires careful consideration of multiple factors. This guide will help you make an informed decision that aligns with your business goals.',
             'sections' => [
@@ -52,7 +52,7 @@ class BlogController extends Controller
             'excerpt' => 'Learn how cloud technology can transform your digital signage network and increase your return on investment.',
             'author' => 'Ananya Verma',
             'date' => 'April 5, 2026',
-            'image' => 'icons/article2img.jpg',
+            'image' => 'icons/article2img.webp',
             'author_initial' => 'A',
             'intro' => 'Cloud-based signage gives businesses a faster way to manage content, reduce manual effort, and keep every screen aligned with current campaigns.',
             'sections' => [
@@ -71,7 +71,7 @@ class BlogController extends Controller
             'excerpt' => 'Explore how hospitals and clinics are using digital signage to improve patient experience and communication.',
             'author' => 'Dr. Arjun Kapoor',
             'date' => 'April 28, 2026',
-            'image' => 'icons/article3img.jpg',
+            'image' => 'icons/article3img.webp',
             'author_initial' => 'A',
             'intro' => 'Healthcare spaces need clear, calm, and timely communication. Digital signage can help patients, visitors, and staff move through facilities with more confidence.',
             'sections' => [
@@ -90,7 +90,7 @@ class BlogController extends Controller
             'excerpt' => 'Tips and strategies for creating engaging content that captures attention and drives action.',
             'author' => 'Neha Iyer',
             'date' => 'April 20, 2026',
-            'image' => 'icons/article4img.jpg',
+            'image' => 'icons/article4img.webp',
             'author_initial' => 'N',
             'intro' => 'Strong signage content is short, visual, and built for the environment where it appears. The best screens communicate one clear message at a time.',
             'sections' => [
@@ -109,7 +109,7 @@ class BlogController extends Controller
             'excerpt' => 'How Metro Airport increased passenger satisfaction by 40% with strategic digital signage deployment.',
             'author' => 'Vikram Singh',
             'date' => 'April 15, 2026',
-            'image' => 'icons/article5img.jpg',
+            'image' => 'icons/article5img.webp',
             'author_initial' => 'V',
             'intro' => 'Airports depend on fast, accurate communication. A well-planned signage network can reduce confusion, improve passenger flow, and support real-time operational updates.',
             'sections' => [
@@ -125,7 +125,7 @@ class BlogController extends Controller
 
     public function index()
     {
-        return view('pages.blogs.index', [
+        return view('user.blogs.index', [
             'featuredArticle' => $this->articles['top-5-digital-signage-trends-2026'],
             'articles' => array_filter(
                 $this->articles,
@@ -139,7 +139,7 @@ class BlogController extends Controller
     {
         abort_unless(isset($this->articles[$blogSlug]), 404);
 
-        return view('pages.blogs.show', [
+        return view('user.blogs.show', [
             'article' => $this->articles[$blogSlug],
         ]);
     }

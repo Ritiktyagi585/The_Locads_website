@@ -36,7 +36,6 @@
                         $isRentalProduct = ($product['type'] ?? 'product') === 'rent';
                         $billingPeriod = $product['billing_period'] ?? 'month';
                         $billingLabel = $billingPeriod === 'month' ? 'month' : $billingPeriod;
-                        $productUrl = route('products.detail', ['productSlug' => $product['slug']]);
                         $detailUrl = route('products.detail', ['productSlug' => $product['slug']]);
                         $needsSoftwareLeadForm = in_array($product['slug'] ?? '', $softwareLeadSlugs, true);
                         $softwareLeadResponseType = 'redirect';
@@ -55,7 +54,7 @@
                                     src="{{ asset($product['image_path']) }}"
                                     alt="{{ $product['name'] }}"
                                     class="w-full h-full {{ $imageClass }}"
-                                >
+                                 loading="lazy" decoding="async">
                             @else
                                 <div class="flex h-full items-center justify-center">
                                     <svg width="58" height="58" fill="none" viewBox="0 0 24 24">
@@ -84,8 +83,8 @@
 
                             <div class="mt-4 flex flex-col gap-2 min-h-[104px]">
                                 @forelse ($productFeatures as $feature)
-                                    <div class="flex items-center gap-2">
-                                        <div class="w-[6px] h-[6px] bg-[#155DFC] rounded-full"></div>
+                                    <div class="flex items-start gap-2">
+                                        <div class="mt-[7px] h-[6px] w-[6px] shrink-0 rounded-full bg-[#155DFC]" aria-hidden="true"></div>
                                         <span class="text-[14px] leading-[20px] text-[#4A5565]">{{ $feature }}</span>
                                     </div>
                                 @empty
@@ -112,9 +111,9 @@
 
                                             <div class="shrink-0 text-right">
                                                 <p class="text-[14px] leading-[20px] text-[#4A5565]">Purchase Price</p>
-                                                <p class="text-[20px] leading-[28px] font-bold text-[#101828]">
+                                                <p class="flex flex-wrap items-center gap-2 text-[20px] leading-[28px] font-bold text-[#101828]">
                                                     @if (!empty($product['price']))
-                                                        ₹{{ number_format($product['price'], 0) }}
+                                                        <span>₹{{ number_format($product['price'], 0) }}</span> <span class="whitespace-nowrap text-sm font-semibold leading-none">+ GST</span>
                                                     @else
                                                         On request
                                                     @endif
@@ -123,9 +122,9 @@
                                         @else
                                             <div>
                                                 <p class="text-[14px] leading-[20px] text-[#4A5565]">Purchase Price</p>
-                                                <p class="text-[24px] leading-[32px] font-bold text-[#101828]">
+                                                <p class="flex flex-wrap items-center gap-2 text-[24px] leading-[32px] font-bold text-[#101828]">
                                                     @if (!empty($product['price']))
-                                                        ₹{{ number_format($product['price'], 0) }}
+                                                        <span>₹{{ number_format($product['price'], 0) }}</span> <span class="whitespace-nowrap text-sm font-semibold leading-none">+ GST</span>
                                                     @else
                                                         On request
                                                     @endif
@@ -168,7 +167,7 @@
                                         type="button"
                                         class="js-product-share h-[42px] w-[54px] border-[2px] border-[#D1D5DC] rounded-[14px] flex items-center justify-center text-[#155DFC] transition hover:bg-[#EFF6FF] max-md:w-full"
                                         data-share-title="{{ $product['name'] }}"
-                                        data-share-url="{{ $productUrl }}"
+                                        data-share-url="{{ $detailUrl }}"
                                         aria-label="Share {{ $product['name'] }}"
                                     >
                                         <svg class="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" aria-hidden="true">
@@ -181,7 +180,7 @@
                                         class="h-[42px] w-[54px] border-[2px] border-[#D1D5DC] rounded-[14px] flex items-center justify-center max-md:w-full"
                                         aria-label="Enquire about {{ $product['name'] }}"
                                     >
-                                        <img src="{{ asset('icons/carticon.svg') }}" class="w-[18px] h-[18px]" alt="">
+                                        <img src="{{ asset('icons/carticon.svg') }}" class="w-[18px] h-[18px]" alt="" loading="lazy" decoding="async">
                                     </a>
                                     </div>
                                 </div>
@@ -195,7 +194,7 @@
 
     @if ($hasSoftwareLeadProducts)
         <div id="softwareLicenseLeadModal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-black/50 px-4 py-6">
-            <div class="w-full max-w-[420px] rounded-[8px] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)]">
+            <div class="w-full max-w-[420px] rounded-[8px] bg-white shadow-[0_24px_60px_rgba(15,23,42,0.22)]" style="max-height: calc(100dvh - 3rem); overflow-y: auto;">
                 <div class="flex items-start justify-between gap-4 border-b border-[#E5E7EB] px-5 py-4">
                     <div>
                         <h2 id="softwareLicenseLeadTitle" class="text-[18px] font-semibold leading-[26px] text-[#101828]">View Details</h2>
@@ -208,31 +207,37 @@
 
                 <form id="softwareLicenseLeadForm" method="POST" action="{{ route('lead.capture.store') }}" class="flex flex-col gap-4 p-5">
                     @csrf
-                    <input id="softwareLicenseRedirect" type="hidden" name="redirect_to" value="">
-                    <input id="softwareLicenseResponseType" type="hidden" name="response_type" value="">
-                    <input id="softwareLicenseProductName" type="hidden" name="product_name" value="">
-                    <input id="softwareLicenseProductSlug" type="hidden" name="product_slug" value="">
+                    <input id="softwareLicenseRedirect" type="hidden" name="redirect_to" value="{{ $errors->softwareLeadCapture->any() ? old('redirect_to') : '' }}">
+                    <input id="softwareLicenseResponseType" type="hidden" name="response_type" value="{{ $errors->softwareLeadCapture->any() ? old('response_type') : '' }}">
+                    <input id="softwareLicenseProductName" type="hidden" name="product_name" value="{{ $errors->softwareLeadCapture->any() ? old('product_name') : '' }}">
+                    <input id="softwareLicenseProductSlug" type="hidden" name="product_slug" value="{{ $errors->softwareLeadCapture->any() ? old('product_slug') : '' }}">
 
                     <div>
                         <label for="softwareLicenseName" class="mb-1.5 block text-[13px] font-medium text-[#364153]">Customer Name</label>
-                        <input id="softwareLicenseName" name="name" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
+                        <input id="softwareLicenseName" name="name" value="{{ $errors->softwareLeadCapture->any() ? old('name') : '' }}" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
                     </div>
 
                     <div>
                         <label for="softwareLicenseMobile" class="mb-1.5 block text-[13px] font-medium text-[#364153]">Phone Number</label>
-                        <input id="softwareLicenseMobile" name="mobile" inputmode="tel" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
+                        <input id="softwareLicenseMobile" name="mobile" value="{{ $errors->softwareLeadCapture->any() ? old('mobile') : '' }}" inputmode="tel" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
                     </div>
 
                     <div>
                         <label for="softwareLicenseEmail" class="mb-1.5 block text-[13px] font-medium text-[#364153]">Email</label>
-                        <input id="softwareLicenseEmail" name="email" type="email" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
+                        <input id="softwareLicenseEmail" name="email" value="{{ $errors->softwareLeadCapture->any() ? old('email') : '' }}" type="email" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
                     </div>
 
                     <div>
                         <label for="softwareLicenseLocation" class="mb-1.5 block text-[13px] font-medium text-[#364153]">Location</label>
-                        <input id="softwareLicenseLocation" name="location" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
+                        <input id="softwareLicenseLocation" name="location" value="{{ $errors->softwareLeadCapture->any() ? old('location') : '' }}" class="h-11 w-full rounded-[8px] border border-[#D1D5DC] px-3 text-[14px] outline-none transition focus:border-[#155DFC] focus:ring-2 focus:ring-[#155DFC]/15" required>
                     </div>
 
+                    @foreach ($errors->softwareLeadCapture->getMessages() as $field => $messages)
+                        @if ($field !== 'g-recaptcha-response')
+                            <p role="alert" class="text-sm text-red-600">{{ $messages[0] }}</p>
+                        @endif
+                    @endforeach
+                    @include('components.enquiry-captcha', ['captchaErrorBag' => 'softwareLeadCapture'])
                     <button type="submit" class="mt-1 h-11 rounded-[8px] bg-[#155DFC] text-[14px] font-semibold text-white transition hover:bg-[#E7000B]">
                         Submit
                     </button>
@@ -273,6 +278,7 @@
                     modal.classList.remove('hidden');
                     modal.classList.add('flex');
                     document.body.classList.add('overflow-hidden');
+                    window.renderEnquiryRecaptchaWidgets?.(modal);
                 };
 
                 const closeModal = () => {
@@ -332,6 +338,9 @@
 
                 @if (session('software_license_lead_success'))
                     showSuccess();
+                @elseif ($errors->softwareLeadCapture->any())
+                    if (title && productNameInput.value) title.textContent = productNameInput.value;
+                    openModal();
                 @endif
             })();
         </script>
