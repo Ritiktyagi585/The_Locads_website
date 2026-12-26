@@ -36,6 +36,10 @@ class ExcelRows
 
     public static function paise(?string $value): ?int
     {
+        $value = trim((string) $value);
+        if (is_numeric($value)) {
+            return (int) round((float) $value * 100);
+        }
         $clean = preg_replace('/[^0-9.\-]/', '', (string) $value);
         return is_numeric($clean) ? (int) round((float) $clean * 100) : null;
     }
@@ -72,10 +76,19 @@ class ExcelRows
         $rows = [];
         foreach ($table?->children($spreadsheet)->Row ?? [] as $row) {
             $values = [];
+            $nextColumn = 0;
             foreach ($row->children($spreadsheet)->Cell ?? [] as $cell) {
-                $values[] = trim((string) $cell->children($spreadsheet)->Data);
+                $attributes = $cell->attributes($spreadsheet);
+                $column = isset($attributes['Index']) ? max(0, (int) $attributes['Index'] - 1) : $nextColumn;
+                $values[$column] = trim((string) $cell->children($spreadsheet)->Data);
+                $nextColumn = $column + 1;
             }
-            $rows[] = $values;
+            if ($values !== []) {
+                ksort($values);
+                $rows[] = array_replace(array_fill(0, max(array_keys($values)) + 1, ''), $values);
+            } else {
+                $rows[] = [];
+            }
         }
 
         return self::makeRows($rows);

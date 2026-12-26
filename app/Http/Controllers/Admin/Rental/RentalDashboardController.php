@@ -260,45 +260,40 @@ class RentalDashboardController extends Controller
                 $shop = trim($row['shop name'] ?? '') ?: null;
                 $phone = ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null);
                 $salesman = trim($row['salesman'] ?? $row['salesman name'] ?? '') ?: null;
-                $existing = RentalOrder::with('product')->where('customer', $customer)
-                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)
-                    ->when($shop !== null, fn ($query) => $query->where('shop_name', $shop))
-                    ->when($phone !== null, fn ($query) => $query->where('phone_number', $phone))
-                    ->where(fn ($query) => $query->where('product_id', $product->id)
-                        ->orWhereHas('product', fn ($item) => $item->where('name', 'like', 'Unspecified Product%')))
-                    ->first();
-                if ($existing) {
-                    $placeholderProduct = str_starts_with(strtolower($existing->product?->name ?? ''), 'unspecified product');
-                    if ($placeholderProduct || ((int) $existing->amount_paise === 0 && $amount > 0)) {
-                        $existing->update([
-                            'product_id' => $product->id,
-                            'product_size' => trim($row['product size'] ?? $row['size'] ?? '') ?: $existing->product_size,
-                            'amount_paise' => $amount > 0 ? $amount : $existing->amount_paise,
-                            'phone_number' => $phone ?: $existing->phone_number,
-                            'salesman_name' => $salesman ?: $existing->salesman_name,
-                            'shop_name' => $shop ?: $existing->shop_name,
-                            'address' => trim($row['address'] ?? '') ?: $existing->address,
-                            'remarks' => trim($row['remarks'] ?? '') ?: $existing->remarks,
-                        ]);
-                        $updated++;
-                        continue;
-                    }
-                    $skipped++;
-                    continue;
-                }
+                $productSize = trim($row['product size'] ?? $row['size'] ?? '') ?: null;
+                $address = trim($row['address'] ?? '') ?: null;
+                $remarks = trim($row['remarks'] ?? '') ?: null;
                 $statusText = strtolower(trim($row['status'] ?? 'active'));
                 $status = match ($statusText) {
                     'scheduled' => 'scheduled', 'due', 'due for return' => 'due',
                     'overdue' => 'overdue', 'return', 'returned', 'completed' => 'completed',
                     'close', 'closed' => 'closed', default => 'active',
                 };
+                $existing = RentalOrder::with('product')->where('customer', $customer)
+                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)
+                    ->when($shop !== null, fn ($query) => $query->where('shop_name', $shop))
+                    ->when($phone !== null, fn ($query) => $query->where('phone_number', $phone))
+                    ->when($address !== null, fn ($query) => $query->where('address', $address))
+                    ->where(fn ($query) => $query->where('product_id', $product->id)
+                        ->orWhereHas('product', fn ($item) => $item->where('name', 'like', 'Unspecified Product%')))
+                    ->first();
+                if ($existing) {
+                    $existing->update([
+                        'product_id' => $product->id, 'product_size' => $productSize,
+                        'amount_paise' => $amount, 'phone_number' => $phone,
+                        'salesman_name' => $salesman, 'shop_name' => $shop,
+                        'address' => $address, 'remarks' => $remarks, 'status' => $status,
+                    ]);
+                    $updated++;
+                    continue;
+                }
                 RentalOrder::create([
-                    'product_id' => $product->id, 'product_size' => $row['product size'] ?? $row['size'] ?? null,
+                    'product_id' => $product->id, 'product_size' => $productSize,
                     'customer' => $customer, 'shop_name' => $shop, 'phone_number' => $phone,
                     'salesman_name' => $salesman,
-                    'address' => $row['address'] ?? null, 'starts_on' => $startsOn, 'due_on' => $startsOn,
+                    'address' => $address, 'starts_on' => $startsOn, 'due_on' => $startsOn,
                     'quantity' => $quantity, 'amount_paise' => $amount, 'status' => $status,
-                    'remarks' => $row['remarks'] ?? null,
+                    'remarks' => $remarks,
                 ]);
                 $added++;
             }
