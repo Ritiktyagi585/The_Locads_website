@@ -258,7 +258,8 @@ class RentalDashboardController extends Controller
                 $product = Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;
-                $phone = ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null);
+                $rawPhone = trim((string) ($row['number'] ?? $row['phone'] ?? ''));
+                $phone = ExcelRows::plainNumber($rawPhone);
                 $salesman = trim($row['salesman'] ?? $row['salesman name'] ?? '') ?: null;
                 $productSize = trim($row['product size'] ?? $row['size'] ?? '') ?: null;
                 $address = trim($row['address'] ?? '') ?: null;
@@ -272,7 +273,7 @@ class RentalDashboardController extends Controller
                 $existing = RentalOrder::with('product')->where('customer', $customer)
                     ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)
                     ->when($shop !== null, fn ($query) => $query->where('shop_name', $shop))
-                    ->when($phone !== null, fn ($query) => $query->where('phone_number', $phone))
+                    ->when($phone !== null, fn ($query) => $query->whereIn('phone_number', array_unique([$phone, $rawPhone])))
                     ->when($address !== null, fn ($query) => $query->where('address', $address))
                     ->where(fn ($query) => $query->where('product_id', $product->id)
                         ->orWhereHas('product', fn ($item) => $item->where('name', 'like', 'Unspecified Product%')))
