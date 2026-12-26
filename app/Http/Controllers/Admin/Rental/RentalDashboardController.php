@@ -244,8 +244,9 @@ class RentalDashboardController extends Controller
         }
 
         $added = 0;
+        $updated = 0;
         $skipped = 0;
-        DB::transaction(function () use ($rows, &$added, &$skipped) {
+        DB::transaction(function () use ($rows, &$added, &$updated, &$skipped) {
             foreach ($rows as $index => $row) {
                 $customer = trim($row['name'] ?? '') ?: 'Imported Customer '.($index + 1);
                 $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product';
@@ -256,8 +257,22 @@ class RentalDashboardController extends Controller
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;
                 $phone = ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null);
-                if (RentalOrder::where('customer', $customer)->where('product_id', $product->id)
-                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)->where('amount_paise', $amount)->exists()) {
+                $salesman = trim($row['salesman'] ?? $row['salesman name'] ?? '') ?: null;
+                $existing = RentalOrder::where('customer', $customer)->where('product_id', $product->id)
+                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)->first();
+                if ($existing) {
+                    if ((int) $existing->amount_paise === 0 && $amount > 0) {
+                        $existing->update([
+                            'amount_paise' => $amount,
+                            'phone_number' => $phone ?: $existing->phone_number,
+                            'salesman_name' => $salesman ?: $existing->salesman_name,
+                            'shop_name' => $shop ?: $existing->shop_name,
+                            'address' => trim($row['address'] ?? '') ?: $existing->address,
+                            'remarks' => trim($row['remarks'] ?? '') ?: $existing->remarks,
+                        ]);
+                        $updated++;
+                        continue;
+                    }
                     $skipped++;
                     continue;
                 }
@@ -270,7 +285,7 @@ class RentalDashboardController extends Controller
                 RentalOrder::create([
                     'product_id' => $product->id, 'product_size' => $row['product size'] ?? null,
                     'customer' => $customer, 'shop_name' => $shop, 'phone_number' => $phone,
-                    'salesman_name' => $row['salesman'] ?? $row['salesman name'] ?? null,
+                    'salesman_name' => $salesman,
                     'address' => $row['address'] ?? null, 'starts_on' => $startsOn, 'due_on' => $startsOn,
                     'quantity' => $quantity, 'amount_paise' => $amount, 'status' => $status,
                     'remarks' => $row['remarks'] ?? null,
@@ -279,7 +294,7 @@ class RentalDashboardController extends Controller
             }
         });
 
-        return redirect()->route('rentals.section', 'orders')->with('status', "$added rentals imported; $skipped rows skipped.");
+        return redirect()->route('rentals.section', 'orders')->with('status', "$added rentals imported; $updated existing zero-rent rentals updated; $skipped duplicate rows skipped.");
     }
 
     private function forPeriod(Builder $query, string $period): Builder
