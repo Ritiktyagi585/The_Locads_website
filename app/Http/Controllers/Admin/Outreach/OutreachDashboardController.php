@@ -105,7 +105,7 @@ class OutreachDashboardController extends Controller
                     'address' => $row['address'] ?? null, 'location' => ($row['address'] ?? '') ?: (($row['shop name'] ?? '') ?: $name),
                     'product_id' => $product?->id, 'screen_size' => $row['product size'] ?? $row['size'] ?? null,
                     'quantity' => max(1, (int) ($row['quantity'] ?? 1)), 'type' => 'Outdoor Display',
-                    'status' => $status, 'remarks' => $row['remarks'] ?? $row['remark'] ?? $row['follow up'] ?? null,
+                    'status' => $status, 'remarks' => $row['remarks'] ?? $row['remark'] ?? null,
                     'price_paise' => 0, 'ads_per_loop' => 1, 'created_at' => now(), 'updated_at' => now(),
                 ]);
                 $added++;
