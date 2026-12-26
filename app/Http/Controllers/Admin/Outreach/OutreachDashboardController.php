@@ -233,7 +233,7 @@ class OutreachDashboardController extends Controller
 
         if ($kind === 'screens') {
             return view('admin.outreach.form', [
-                'record' => $record, 'types' => self::TYPES, 'statuses' => self::SCREEN_STATUSES,
+                'kind' => $kind, 'record' => $record, 'types' => self::TYPES, 'statuses' => self::SCREEN_STATUSES,
                 'products' => Product::withTrashed()->where(fn ($query) => $query->whereNull('deleted_at')
                     ->orWhere('id', $record?->product_id))->orderBy('name')->get(['id', 'name', 'sku']),
                 'cities' => DB::table($table)->whereNotNull('city')->distinct()->orderBy('city')->pluck('city'),
