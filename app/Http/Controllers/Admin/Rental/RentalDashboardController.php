@@ -246,16 +246,12 @@ class RentalDashboardController extends Controller
         $added = 0;
         $skipped = 0;
         DB::transaction(function () use ($rows, &$added, &$skipped) {
-            foreach ($rows as $row) {
-                $customer = trim($row['name'] ?? '');
-                $productName = trim($row['product name'] ?? '');
-                $startsOn = ExcelRows::date($row['date'] ?? null);
-                $quantity = (int) ($row['quantity'] ?? 0);
-                $amount = ExcelRows::paise($row['rent (inr)'] ?? null);
-                if ($customer === '' || $productName === '' || $startsOn === null || $quantity < 1 || $amount === null || $amount < 0) {
-                    $skipped++;
-                    continue;
-                }
+            foreach ($rows as $index => $row) {
+                $customer = trim($row['name'] ?? '') ?: 'Imported Customer '.($index + 1);
+                $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product';
+                $startsOn = ExcelRows::date($row['date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
+                $quantity = max(1, (int) ($row['quantity'] ?? 1));
+                $amount = max(0, ExcelRows::paise($row['rent (inr)'] ?? null) ?? 0);
                 $product = Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;

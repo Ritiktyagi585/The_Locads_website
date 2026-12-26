@@ -156,16 +156,12 @@ class ScreenSaleController extends Controller
         $added = 0;
         $skipped = 0;
         DB::transaction(function () use ($rows, &$added, &$skipped) {
-            foreach ($rows as $row) {
-                $customer = trim($row['customer name'] ?? $row['customer'] ?? '');
-                $productName = trim($row['product name'] ?? '');
-                $quantity = (int) ($row['qty'] ?? $row['quantity'] ?? 0);
-                $date = ExcelRows::date($row['sale date'] ?? null);
-                $total = ExcelRows::paise($row['invoice total (inr)'] ?? $row['total amount'] ?? null);
-                if ($customer === '' || $productName === '' || $quantity < 1 || $date === null || $total === null || $total < 0) {
-                    $skipped++;
-                    continue;
-                }
+            foreach ($rows as $index => $row) {
+                $customer = trim($row['customer name'] ?? $row['customer'] ?? '') ?: 'Imported Customer '.($index + 1);
+                $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product';
+                $quantity = max(1, (int) ($row['qty'] ?? $row['quantity'] ?? 1));
+                $date = ExcelRows::date($row['sale date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
+                $total = max(0, ExcelRows::paise($row['invoice total (inr)'] ?? $row['total amount'] ?? null) ?? 0);
 
                 // The exported workbook uses the order number as its stable row ID.
                 $invoice = trim($row['invoice no.'] ?? $row['order no.'] ?? '');

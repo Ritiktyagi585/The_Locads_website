@@ -127,14 +127,13 @@ class InventoryController extends Controller
         $added = 0;
         $skipped = 0;
         DB::transaction(function () use ($rows, &$added, &$skipped) {
-            foreach ($rows as $row) {
+            foreach ($rows as $index => $row) {
                 $code = trim($row['screen no.'] ?? '');
-                $productName = trim($row['product name'] ?? '');
+                $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product '.($index + 1);
                 $purchaseDate = ExcelRows::date($row['purchase date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
                 $receivedDate = ExcelRows::date($row['received date'] ?? null) ?? $purchaseDate;
-                if ($productName === '' || $receivedDate < $purchaseDate || $receivedDate > now('Asia/Kolkata')->toDateString()) {
-                    $skipped++;
-                    continue;
+                if ($receivedDate < $purchaseDate) {
+                    $receivedDate = $purchaseDate;
                 }
                 if (($code !== '' && DB::table('inventory_screens')->where('serial_number', $code)->exists())
                     || (preg_match('/^SCR-0*(\d+)$/i', $code, $match) && DB::table('inventory_screens')->where('id', (int) $match[1])->exists())) {
