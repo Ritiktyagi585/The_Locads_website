@@ -70,23 +70,27 @@ class OutreachDashboardController extends Controller
         } catch (\RuntimeException $exception) {
             throw ValidationException::withMessages(['workbook' => $exception->getMessage()]);
         }
+        if ($rows !== [] && !isset($rows[0]['name']) && !isset($rows[0]['screen name']) && !isset($rows[0]['customer name'])) {
+            throw ValidationException::withMessages(['workbook' => 'The workbook needs a Name column. Check that the header row is included.']);
+        }
 
         $added = 0;
-        $skipped = 0;
-        DB::transaction(function () use ($rows, &$added, &$skipped) {
+        $duplicates = 0;
+        $missingName = 0;
+        DB::transaction(function () use ($rows, &$added, &$duplicates, &$missingName) {
             foreach ($rows as $row) {
-                $name = trim($row['name'] ?? '');
+                $name = trim($row['name'] ?? $row['screen name'] ?? $row['customer name'] ?? '');
                 if ($name === '') {
-                    $skipped++;
+                    $missingName++;
                     continue;
                 }
-                $code = strtoupper(trim($row['screen no.'] ?? ''));
+                $code = strtoupper(trim($row['screen no.'] ?? $row['screen no'] ?? $row['s.no'] ?? $row['s.no.'] ?? ''));
                 if (($code !== '' && DB::table('outreach_screens')->where('screen_code', $code)->exists())
-                    || ($code === '' && DB::table('outreach_screens')->where('name', $name)->where('shop_name', $row['shop name'] ?? null)->exists())) {
-                    $skipped++;
+                    || ($code === '' && DB::table('outreach_screens')->where('name', $name)->where('shop_name', $row['shop name'] ?? $row['shop-name'] ?? null)->exists())) {
+                    $duplicates++;
                     continue;
                 }
-                $productName = trim($row['product name'] ?? '');
+                $productName = trim($row['product name'] ?? $row['product'] ?? '');
                 $product = $productName === '' ? null : Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 if ($productName !== '' && !$product) {
                     $product = \App\Support\CustomProduct::findOrCreate($productName);
@@ -97,18 +101,18 @@ class OutreachDashboardController extends Controller
                 };
                 DB::table('outreach_screens')->insert([
                     'screen_code' => $code !== '' ? $code : null, 'name' => $name,
-                    'shop_name' => $row['shop name'] ?? null, 'number' => $row['number'] ?? null,
+                    'shop_name' => $row['shop name'] ?? $row['shop-name'] ?? null, 'number' => $row['number'] ?? $row['phone'] ?? null,
                     'address' => $row['address'] ?? null, 'location' => ($row['address'] ?? '') ?: (($row['shop name'] ?? '') ?: $name),
-                    'product_id' => $product?->id, 'screen_size' => $row['product size'] ?? null,
+                    'product_id' => $product?->id, 'screen_size' => $row['product size'] ?? $row['size'] ?? null,
                     'quantity' => max(1, (int) ($row['quantity'] ?? 1)), 'type' => 'Outdoor Display',
-                    'status' => $status, 'remarks' => $row['remarks'] ?? null,
+                    'status' => $status, 'remarks' => $row['remarks'] ?? $row['remark'] ?? $row['follow up'] ?? null,
                     'price_paise' => 0, 'ads_per_loop' => 1, 'created_at' => now(), 'updated_at' => now(),
                 ]);
                 $added++;
             }
         });
 
-        return redirect()->route('outreach-dashboard.index')->with('status', "$added outreach screens imported; $skipped rows skipped.");
+        return redirect()->route('outreach-dashboard.index')->with('status', "$added outreach screens imported; $duplicates duplicate rows skipped; $missingName rows without a name skipped.");
     }
 
     // Show the outreach dashboard and selected list.

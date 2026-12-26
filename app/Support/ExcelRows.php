@@ -114,18 +114,55 @@ class ExcelRows
 
     private static function makeRows(iterable $rows): array
     {
+        $sourceRows = [];
+        foreach ($rows as $row) {
+            $sourceRows[] = array_map(static function ($value): string {
+                $value = str_replace(["\xEF\xBB\xBF", "\xC2\xA0"], ['', ' '], (string) $value);
+                return trim($value);
+            }, $row);
+        }
+
         $headers = [];
         $result = [];
-        foreach ($rows as $row) {
-            $values = array_map(static fn ($value) => trim((string) $value), $row);
-            if (!$headers) {
-                $headers = array_map(static fn ($value) => strtolower(trim((string) $value)), $values);
+        $headerRow = null;
+        $headerScore = 0;
+        foreach (array_slice($sourceRows, 0, 20, true) as $index => $values) {
+            if (count(array_filter($values, static fn ($value) => $value !== '')) < 2) {
                 continue;
             }
+            $text = strtolower(implode(' ', $values));
+            preg_match_all('/\b(name|product|shop|screen|date|number|status|quantity|amount|customer|order|rental|invoice|type|remarks|phone|address|size|lead|priority|source|stage|assigned|location|total|paid|salesman)\b/', $text, $matches);
+            $score = count($matches[0]);
+            if ($score > $headerScore) {
+                $headerRow = $index;
+                $headerScore = $score;
+            }
+        }
+
+        if ($headerRow === null || $headerScore < 2) {
+            throw new RuntimeException('Could not find a table header row in this workbook.');
+        }
+
+        $headers = array_map(static function ($value): string {
+            $value = preg_replace('/\s+/u', ' ', strtolower(trim((string) $value)));
+            return $value ?? '';
+        }, $sourceRows[$headerRow]);
+        $seenHeaders = [];
+        foreach ($headers as $index => $header) {
+            if ($header === '') {
+                continue;
+            }
+            $seenHeaders[$header] = ($seenHeaders[$header] ?? 0) + 1;
+            if ($seenHeaders[$header] > 1) {
+                $headers[$index] = $header.' #'.$seenHeaders[$header];
+            }
+        }
+
+        foreach (array_slice($sourceRows, $headerRow + 1) as $values) {
             $record = [];
             foreach ($headers as $index => $header) {
                 if ($header !== '') {
-                    $record[$header] = trim((string) ($values[$index] ?? ''));
+                    $record[$header] = $values[$index] ?? '';
                 }
             }
             if (array_filter($record, static fn ($value) => $value !== '') !== []) {
