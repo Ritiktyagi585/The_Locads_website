@@ -223,14 +223,14 @@ class RentalDashboardController extends Controller
         $rows = (static function () use ($orders) {
             foreach ($orders as $order) {
                 yield [$order->starts_on?->toDateString(), $order->customer, $order->shop_name, $order->phone_number, $order->address,
-                    $order->product?->name, $order->product_size, $order->quantity ?? 1,
+                    $order->product?->name, $order->product_size, $order->quantity ?? 1, $order->salesman_name,
                     RentalOrder::STATUS_LABELS[$order->rental_status] ?? $order->rental_status, $order->remarks,
                     $order->amount_paise === null ? '' : number_format($order->amount_paise / 100, 2, '.', '')];
             }
         })();
 
         return ExcelWorkbook::download('rental-orders-'.now('Asia/Kolkata')->format('Y-m-d'), 'Rentals',
-            ['Date', 'Name', 'Shop Name', 'Number', 'Address', 'Product Name', 'Product Size', 'Quantity', 'Status', 'Remarks', 'Rent (INR)'], $rows);
+            ['Date', 'Name', 'Shop Name', 'Number', 'Address', 'Product Name', 'Product Size', 'Quantity', 'Salesman', 'Status', 'Remarks', 'Rent (INR)'], $rows);
     }
 
     // Add rental orders from the exported Excel columns. Matching orders are skipped.
@@ -251,11 +251,11 @@ class RentalDashboardController extends Controller
                 $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product';
                 $startsOn = ExcelRows::date($row['date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
                 $quantity = max(1, (int) ($row['quantity'] ?? 1));
-                $amount = max(0, ExcelRows::paise($row['rent (inr)'] ?? null) ?? 0);
+                $amount = max(0, ExcelRows::paise($row['rent (inr)'] ?? $row['rent'] ?? $row['amount (inr)'] ?? $row['amount'] ?? null) ?? 0);
                 $product = Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;
-                $phone = trim($row['number'] ?? '') ?: null;
+                $phone = ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null);
                 if (RentalOrder::where('customer', $customer)->where('product_id', $product->id)
                     ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)->where('amount_paise', $amount)->exists()) {
                     $skipped++;
@@ -270,6 +270,7 @@ class RentalDashboardController extends Controller
                 RentalOrder::create([
                     'product_id' => $product->id, 'product_size' => $row['product size'] ?? null,
                     'customer' => $customer, 'shop_name' => $shop, 'phone_number' => $phone,
+                    'salesman_name' => $row['salesman'] ?? $row['salesman name'] ?? null,
                     'address' => $row['address'] ?? null, 'starts_on' => $startsOn, 'due_on' => $startsOn,
                     'quantity' => $quantity, 'amount_paise' => $amount, 'status' => $status,
                     'remarks' => $row['remarks'] ?? null,
@@ -404,6 +405,7 @@ class RentalDashboardController extends Controller
             'amount' => ['nullable', 'numeric', 'min:0', 'max:999999999.99'],
             'status' => ['nullable', Rule::in(array_keys(RentalOrder::STATUS_LABELS))],
         ]);
+        $values['phone_number'] = ExcelRows::plainNumber($values['phone_number'] ?? null);
         if ($values['product_id'] === '__custom__') {
             $values['product_id'] = \App\Support\CustomProduct::findOrCreate($values['product_custom'])->id;
         }

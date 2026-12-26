@@ -26,7 +26,8 @@
                         <input type="hidden" id="rentalDueOn" name="due_on" value="{{ old('due_on', $rental->due_on?->toDateString() ?? $rental->starts_on?->toDateString() ?? now('Asia/Kolkata')->toDateString()) }}">
                         <label class="rental-field">Name <span class="rental-required">*</span><input name="customer" value="{{ old('customer', $rental->customer) }}" maxlength="255" placeholder="Enter customer name" required></label>
                         <label class="rental-field">Shop Name<input name="shop_name" value="{{ old('shop_name', $rental->shop_name) }}" maxlength="255" placeholder="Enter shop name"></label>
-                        <label class="rental-field">Number<input type="tel" name="phone_number" value="{{ old('phone_number', $rental->phone_number) }}" maxlength="40" placeholder="Enter contact number"></label>
+                        <label class="rental-field">Number<input type="tel" name="phone_number" value="{{ old('phone_number', \App\Support\ExcelRows::plainNumber($rental->phone_number)) }}" maxlength="40" placeholder="Enter contact number"></label>
+                        <label class="rental-field">Salesman<input type="text" name="salesman_name" value="{{ old('salesman_name', $rental->salesman_name) }}" maxlength="255" placeholder="Enter salesman name"></label>
                         <label class="rental-field full">Address<textarea name="address" rows="2" maxlength="2000" placeholder="Enter address">{{ old('address', $rental->address) }}</textarea></label>
                     </div>
                 </section>
