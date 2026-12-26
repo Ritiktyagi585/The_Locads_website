@@ -44,6 +44,31 @@ class ExcelRows
         return is_numeric($clean) ? (int) round((float) $clean * 100) : null;
     }
 
+    // Read rental prices such as "2000 / M", "60000 / Y+20000 / Y" and "8k Advance".
+    public static function rentalPaise(?string $value): ?int
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return null;
+        }
+
+        preg_match_all('/(\d[\d,]*(?:\.\d+)?)(?:\s*([kK]))?/', $value, $matches, PREG_SET_ORDER);
+        if ($matches === []) {
+            return null;
+        }
+
+        $amount = 0.0;
+        foreach ($matches as $match) {
+            $part = (float) str_replace(',', '', $match[1]);
+            if (!empty($match[2])) {
+                $part *= 1000;
+            }
+            $amount += $part;
+        }
+
+        return (int) round($amount * 100);
+    }
+
     // Keep phone numbers as text and expand Excel's scientific notation.
     public static function plainNumber(?string $value): ?string
     {

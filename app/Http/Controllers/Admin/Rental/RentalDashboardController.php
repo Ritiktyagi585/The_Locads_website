@@ -222,10 +222,10 @@ class RentalDashboardController extends Controller
         $orders = $this->filteredOrders($request, 'orders', true)->latest('id')->lazy(200);
         $rows = (static function () use ($orders) {
             foreach ($orders as $order) {
-                yield [$order->starts_on?->toDateString(), $order->customer, $order->shop_name, $order->phone_number, $order->address,
-                    $order->product?->name, $order->product_size, $order->quantity ?? 1, $order->salesman_name,
+                yield [$order->date_source_blank ? '' : $order->starts_on?->toDateString(), $order->customer, $order->shop_name, $order->phone_number, $order->address,
+                    $order->product?->name, $order->product_size, $order->quantity_source ?? ($order->quantity ?? 1), $order->salesman_name,
                     RentalOrder::STATUS_LABELS[$order->rental_status] ?? $order->rental_status, $order->remarks,
-                    $order->amount_paise === null ? '' : number_format($order->amount_paise / 100, 2, '.', '')];
+                    $order->rent_source ?? ($order->amount_paise === null ? '' : number_format($order->amount_paise / 100, 2, '.', ''))];
             }
         })();
 
@@ -250,11 +250,14 @@ class RentalDashboardController extends Controller
             foreach ($rows as $index => $row) {
                 $customer = trim($row['name'] ?? '') ?: 'Imported Customer '.($index + 1);
                 $productName = trim($row['product name'] ?? $row['product'] ?? $row['item name'] ?? '') ?: 'Unspecified Product';
+                $dateIsBlank = trim((string) ($row['date'] ?? '')) === '';
                 $startsOn = ExcelRows::date($row['date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
-                $quantity = max(1, (int) ($row['quantity'] ?? 1));
+                $quantitySource = trim((string) ($row['quantity'] ?? ''));
+                $quantity = max(1, (int) $quantitySource);
                 $rentValue = $row['rent (inr)'] ?? $row['rent'] ?? $row['rent amount'] ?? $row['rent (₹)']
                     ?? $row['rental amount'] ?? $row['amount (inr)'] ?? $row['amount'] ?? $row['price'] ?? null;
-                $amount = max(0, ExcelRows::paise($rentValue) ?? 0);
+                $rentSource = trim((string) $rentValue) ?: null;
+                $amount = $rentSource === null ? null : max(0, ExcelRows::rentalPaise($rentSource) ?? 0);
                 $product = Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;
@@ -271,7 +274,8 @@ class RentalDashboardController extends Controller
                     'close', 'closed' => 'closed', default => 'active',
                 };
                 $existing = RentalOrder::with('product')->where('customer', $customer)
-                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)
+                    ->when(!$dateIsBlank, fn ($query) => $query->whereDate('starts_on', $startsOn))
+                    ->where('quantity', $quantity)
                     ->when($shop !== null, fn ($query) => $query->where('shop_name', $shop))
                     ->when($phone !== null, fn ($query) => $query->whereIn('phone_number', array_unique([$phone, $rawPhone])))
                     ->when($address !== null, fn ($query) => $query->where('address', $address))
@@ -280,8 +284,8 @@ class RentalDashboardController extends Controller
                     ->first();
                 if ($existing) {
                     $existing->update([
-                        'product_id' => $product->id, 'product_size' => $productSize,
-                        'amount_paise' => $amount, 'phone_number' => $phone,
+                        'product_id' => $product->id, 'product_size' => $productSize, 'date_source_blank' => $dateIsBlank,
+                        'quantity_source' => $quantitySource, 'amount_paise' => $amount, 'rent_source' => $rentSource, 'phone_number' => $phone,
                         'salesman_name' => $salesman, 'shop_name' => $shop,
                         'address' => $address, 'remarks' => $remarks, 'status' => $status,
                     ]);
@@ -292,15 +296,16 @@ class RentalDashboardController extends Controller
                     'product_id' => $product->id, 'product_size' => $productSize,
                     'customer' => $customer, 'shop_name' => $shop, 'phone_number' => $phone,
                     'salesman_name' => $salesman,
-                    'address' => $address, 'starts_on' => $startsOn, 'due_on' => $startsOn,
-                    'quantity' => $quantity, 'amount_paise' => $amount, 'status' => $status,
+                    'address' => $address, 'starts_on' => $startsOn, 'date_source_blank' => $dateIsBlank, 'due_on' => $startsOn,
+                    'quantity' => $quantity, 'quantity_source' => $quantitySource,
+                    'amount_paise' => $amount, 'rent_source' => $rentSource, 'status' => $status,
                     'remarks' => $remarks,
                 ]);
                 $added++;
             }
         });
 
-        return redirect()->route('rentals.section', 'orders')->with('status', "$added rentals imported; $updated existing zero-rent rentals updated; $skipped duplicate rows skipped.");
+        return redirect()->route('rentals.section', 'orders')->with('status', "$added rentals imported; $updated existing rentals updated; $skipped duplicate rows skipped.");
     }
 
     private function forPeriod(Builder $query, string $period): Builder
@@ -441,6 +446,8 @@ class RentalDashboardController extends Controller
             };
         }
         $values['quantity'] = $values['quantity'] ?? $rental?->quantity ?? 1;
+        $values['quantity_source'] = null;
+        $values['date_source_blank'] = null;
         $values['amount_paise'] = isset($values['amount']) ? (int) round((float) $values['amount'] * 100) : $rental?->amount_paise;
         $values['returned_on'] = $values['status'] === 'completed'
             ? ($rental?->returned_on?->toDateString() ?? now('Asia/Kolkata')->toDateString())

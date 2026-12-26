@@ -11,7 +11,7 @@ class RentalOrder extends Model
     public const RETURN_STATUS_LABELS = ['returned' => 'Returned', 'in_progress' => 'In Progress', 'inspection' => 'Inspection'];
     public const RETURN_CONDITION_LABELS = ['ok' => 'OK', 'minor_issue' => 'With Minor Issue', 'defective' => 'Defective'];
 
-    protected $fillable = ['product_id', 'product_size', 'sales_lead_id', 'customer', 'shop_name', 'phone_number', 'address', 'remarks', 'salesman_name', 'serial_number', 'starts_on', 'due_on', 'returned_on', 'quantity', 'amount_paise', 'status', 'return_condition', 'return_status'];
+    protected $fillable = ['product_id', 'product_size', 'sales_lead_id', 'customer', 'shop_name', 'phone_number', 'address', 'remarks', 'salesman_name', 'serial_number', 'starts_on', 'date_source_blank', 'due_on', 'returned_on', 'quantity', 'quantity_source', 'amount_paise', 'rent_source', 'status', 'return_condition', 'return_status'];
 
     protected $casts = ['starts_on' => 'date', 'due_on' => 'date', 'returned_on' => 'date', 'quantity' => 'integer', 'amount_paise' => 'integer'];
 

@@ -45,18 +45,18 @@
                 @forelse ($orders as $order)
                     @php($status = $order->rental_status)
                     <tr>
-                        <td>{{ $order->starts_on->format('d M Y') }}</td>
+                        <td>{{ $order->date_source_blank ? '' : $order->starts_on->format('d M Y') }}</td>
                         <th scope="row">{{ $order->customer }}</th>
                         <td>{{ $order->shop_name ?: '—' }}</td>
                         <td>{{ \App\Support\ExcelRows::plainNumber($order->phone_number) ?: '—' }}</td>
                         <td>{{ $order->address ?: '—' }}</td>
                         <td>{{ $order->product?->name ?? '—' }}</td>
                         <td>{{ $order->product_size ?: '—' }}</td>
-                        <td>{{ $order->quantity ?? 1 }}</td>
+                        <td>{{ $order->quantity_source ?? ($order->quantity ?? 1) }}</td>
                         <td>{{ $order->salesman_name ?: '—' }}</td>
                         <td><span class="inv-pill rent-status {{ $status === 'overdue' ? 'inv-sold' : (in_array($status, ['active', 'completed'], true) ? 'inv-available' : ($status === 'due' ? 'inv-outreach' : 'inv-total')) }}">{{ \App\Models\RentalOrder::STATUS_LABELS[$status] }}</span></td>
                         <td>{{ $order->remarks ?: '—' }}</td>
-                        <td>{{ $order->amount_paise === null ? '—' : '₹'.number_format($order->amount_paise / 100, 2) }}</td>
+                        <td>{{ $order->rent_source ?? ($order->amount_paise === null ? '—' : '₹'.number_format($order->amount_paise / 100, 2)) }}</td>
                         <td><div class="actions"><a class="rent-icon-action" href="{{ route('rentals.edit', $order) }}" aria-label="View {{ $order->rental_number }}" title="View"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></a><a class="rent-icon-action" href="{{ route('rentals.edit', $order) }}" aria-label="Edit {{ $order->rental_number }}" title="Edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m15 5 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 15l-.8 5Z"/></svg></a></div></td>
                     </tr>
                 @empty
@@ -71,16 +71,16 @@
                 <article class="rent-mobile-card">
                     <div class="rent-mobile-card-head"><div><strong>{{ $order->customer }}</strong><span>{{ $order->shop_name ?: '—' }}</span></div><span class="inv-pill rent-status {{ $status === 'overdue' ? 'inv-sold' : (in_array($status, ['active', 'completed'], true) ? 'inv-available' : ($status === 'due' ? 'inv-outreach' : 'inv-total')) }}">{{ \App\Models\RentalOrder::STATUS_LABELS[$status] }}</span></div>
                     <div class="rent-mobile-grid">
-                        <div><small>DATE</small><span>{{ $order->starts_on->format('d M Y') }}</span></div>
+                        <div><small>DATE</small><span>{{ $order->date_source_blank ? '' : $order->starts_on->format('d M Y') }}</span></div>
                         <div><small>NUMBER</small><span>{{ \App\Support\ExcelRows::plainNumber($order->phone_number) ?: '—' }}</span></div>
                         <div><small>ADDRESS</small><span>{{ $order->address ?: '—' }}</span></div>
                         <div><small>SHOP NAME</small><span>{{ $order->shop_name ?: '—' }}</span></div>
                         <div><small>PRODUCT NAME</small><span>{{ $order->product?->name ?? '—' }}</span></div>
                         <div><small>PRODUCT SIZE</small><span>{{ $order->product_size ?: '—' }}</span></div>
-                        <div><small>QUANTITY</small><span>{{ $order->quantity ?? 1 }}</span></div>
+                        <div><small>QUANTITY</small><span>{{ $order->quantity_source ?? ($order->quantity ?? 1) }}</span></div>
                         <div><small>SALESMAN</small><span>{{ $order->salesman_name ?: '—' }}</span></div>
                         <div><small>REMARKS</small><span>{{ $order->remarks ?: '—' }}</span></div>
-                        <div><small>RENT</small><span>{{ $order->amount_paise === null ? '—' : '₹'.number_format($order->amount_paise / 100, 2) }}</span></div>
+                        <div><small>RENT</small><span>{{ $order->rent_source ?? ($order->amount_paise === null ? '—' : '₹'.number_format($order->amount_paise / 100, 2)) }}</span></div>
                     </div>
                     <div class="rent-mobile-actions"><a href="{{ route('rentals.edit', $order) }}">View</a><a href="{{ route('rentals.edit', $order) }}">Edit</a></div>
                 </article>
