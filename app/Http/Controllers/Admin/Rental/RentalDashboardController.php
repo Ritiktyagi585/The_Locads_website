@@ -249,21 +249,31 @@ class RentalDashboardController extends Controller
         DB::transaction(function () use ($rows, &$added, &$updated, &$skipped) {
             foreach ($rows as $index => $row) {
                 $customer = trim($row['name'] ?? '') ?: 'Imported Customer '.($index + 1);
-                $productName = trim($row['product name'] ?? '') ?: 'Unspecified Product';
+                $productName = trim($row['product name'] ?? $row['product'] ?? $row['item name'] ?? '') ?: 'Unspecified Product';
                 $startsOn = ExcelRows::date($row['date'] ?? null) ?? now('Asia/Kolkata')->toDateString();
                 $quantity = max(1, (int) ($row['quantity'] ?? 1));
-                $amount = max(0, ExcelRows::paise($row['rent (inr)'] ?? $row['rent'] ?? $row['amount (inr)'] ?? $row['amount'] ?? null) ?? 0);
+                $rentValue = $row['rent (inr)'] ?? $row['rent'] ?? $row['rent amount'] ?? $row['rent (₹)']
+                    ?? $row['rental amount'] ?? $row['amount (inr)'] ?? $row['amount'] ?? $row['price'] ?? null;
+                $amount = max(0, ExcelRows::paise($rentValue) ?? 0);
                 $product = Product::withTrashed()->whereRaw('LOWER(name) = ?', [mb_strtolower($productName)])->first();
                 $product ??= \App\Support\CustomProduct::findOrCreate($productName);
                 $shop = trim($row['shop name'] ?? '') ?: null;
                 $phone = ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null);
                 $salesman = trim($row['salesman'] ?? $row['salesman name'] ?? '') ?: null;
-                $existing = RentalOrder::where('customer', $customer)->where('product_id', $product->id)
-                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)->first();
+                $existing = RentalOrder::with('product')->where('customer', $customer)
+                    ->whereDate('starts_on', $startsOn)->where('quantity', $quantity)
+                    ->when($shop !== null, fn ($query) => $query->where('shop_name', $shop))
+                    ->when($phone !== null, fn ($query) => $query->where('phone_number', $phone))
+                    ->where(fn ($query) => $query->where('product_id', $product->id)
+                        ->orWhereHas('product', fn ($item) => $item->where('name', 'like', 'Unspecified Product%')))
+                    ->first();
                 if ($existing) {
-                    if ((int) $existing->amount_paise === 0 && $amount > 0) {
+                    $placeholderProduct = str_starts_with(strtolower($existing->product?->name ?? ''), 'unspecified product');
+                    if ($placeholderProduct || ((int) $existing->amount_paise === 0 && $amount > 0)) {
                         $existing->update([
-                            'amount_paise' => $amount,
+                            'product_id' => $product->id,
+                            'product_size' => trim($row['product size'] ?? $row['size'] ?? '') ?: $existing->product_size,
+                            'amount_paise' => $amount > 0 ? $amount : $existing->amount_paise,
                             'phone_number' => $phone ?: $existing->phone_number,
                             'salesman_name' => $salesman ?: $existing->salesman_name,
                             'shop_name' => $shop ?: $existing->shop_name,
@@ -283,7 +293,7 @@ class RentalDashboardController extends Controller
                     'close', 'closed' => 'closed', default => 'active',
                 };
                 RentalOrder::create([
-                    'product_id' => $product->id, 'product_size' => $row['product size'] ?? null,
+                    'product_id' => $product->id, 'product_size' => $row['product size'] ?? $row['size'] ?? null,
                     'customer' => $customer, 'shop_name' => $shop, 'phone_number' => $phone,
                     'salesman_name' => $salesman,
                     'address' => $row['address'] ?? null, 'starts_on' => $startsOn, 'due_on' => $startsOn,
