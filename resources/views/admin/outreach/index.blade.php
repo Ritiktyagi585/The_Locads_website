@@ -240,7 +240,7 @@
                         @php $screenCode = $row->screen_code ?? 'SCR-'.str_pad((string) $row->id, 3, '0', STR_PAD_LEFT); @endphp
                         <th scope="row">{{ $row->name }}</th>
                         <td>{{ $row->shop_name ?: '—' }}</td>
-                        <td>{{ $row->number ?: '—' }}</td>
+                        <td>{{ \App\Support\ExcelRows::plainNumber($row->number) ?: '—' }}</td>
                         <td>{{ $row->address ?: '—' }}</td>
                         <td>{{ $row->product_name ?: '—' }}</td>
                         <td>{{ $row->screen_size ?: '—' }}</td>

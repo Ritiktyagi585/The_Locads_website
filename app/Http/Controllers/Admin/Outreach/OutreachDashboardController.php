@@ -101,7 +101,7 @@ class OutreachDashboardController extends Controller
                 };
                 DB::table('outreach_screens')->insert([
                     'screen_code' => $code !== '' ? $code : null, 'name' => $name,
-                    'shop_name' => $shopName ?: null, 'number' => $row['number'] ?? $row['phone'] ?? null,
+                    'shop_name' => $shopName ?: null, 'number' => ExcelRows::plainNumber($row['number'] ?? $row['phone'] ?? null),
                     'address' => $row['address'] ?? null, 'location' => ($row['address'] ?? '') ?: (($row['shop name'] ?? '') ?: $name),
                     'product_id' => $product?->id, 'screen_size' => $row['product size'] ?? $row['size'] ?? null,
                     'quantity' => max(1, (int) ($row['quantity'] ?? 1)), 'type' => 'Outdoor Display',
@@ -308,6 +308,9 @@ class OutreachDashboardController extends Controller
             ];
         }
         $data = $request->validate($rules);
+        if ($kind === 'screens') {
+            $data['number'] = ExcelRows::plainNumber($data['number'] ?? null);
+        }
         if ($kind === 'screens' && ($data['product_id'] ?? null) === '__custom__') {
             $data['product_id'] = \App\Support\CustomProduct::findOrCreate($data['product_custom'])->id;
         }

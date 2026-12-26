@@ -40,6 +40,20 @@ class ExcelRows
         return is_numeric($clean) ? (int) round((float) $clean * 100) : null;
     }
 
+    // Keep phone numbers as text and expand Excel's scientific notation.
+    public static function plainNumber(?string $value): ?string
+    {
+        $value = trim((string) $value);
+        if ($value === '') {
+            return null;
+        }
+        if (preg_match('/^[+-]?\d+(?:\.\d+)?e[+-]?\d+$/i', $value)) {
+            return sprintf('%.0f', (float) $value);
+        }
+
+        return $value;
+    }
+
     private static function readXls(string $path): array
     {
         $text = file_get_contents($path);

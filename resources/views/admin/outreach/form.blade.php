@@ -46,7 +46,7 @@
                 <div class="os-fields">
                     <label><span>Name <b>*</b></span><input class="inv-control" name="name" maxlength="255" value="{{ old('name', $record?->name) }}" required></label>
                     <label><span>Shop-Name</span><input class="inv-control" name="shop_name" maxlength="255" value="{{ old('shop_name', $record?->shop_name) }}"></label>
-                    <label><span>Number</span><input class="inv-control" name="number" type="tel" maxlength="40" value="{{ old('number', $record?->number) }}"></label>
+                    <label><span>Number</span><input class="inv-control" name="number" type="tel" maxlength="40" value="{{ old('number', \App\Support\ExcelRows::plainNumber($record?->number)) }}"></label>
                     <label><span>Address</span><textarea class="inv-control" name="address" maxlength="500">{{ old('address', $record?->address) }}</textarea></label>
                     <label><span>Product Name</span><select class="inv-control" name="product_id"><option value="">Select product</option><option value="__custom__" @selected(old('product_id') === '__custom__')>Custom</option>@foreach ($products as $product)<option value="{{ $product->id }}" @selected((string) old('product_id', $record?->product_id) === (string) $product->id)>{{ $product->sku ? $product->sku.' � '.$product->name : $product->name }}</option>@endforeach</select></label>
                     <label><span>Product Size</span><input class="inv-control" name="screen_size" maxlength="40" value="{{ old('screen_size', $record?->screen_size) }}" placeholder="Enter product size"></label>
